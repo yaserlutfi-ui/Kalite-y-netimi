@@ -1,0 +1,1054 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<title>DOMAK SLG200 — Yalın Hat Oyunu (v3)</title>
+<meta name="description" content="SLG200 hattı yalın simülasyonu: VSM, darboğaz teşhisi, kaizen bütçesi ve A3.">
+<script>var QRCode;!function(){function a(a){this.mode=c.MODE_8BIT_BYTE,this.data=a,this.parsedData=[];for(var b=[],d=0,e=this.data.length;e>d;d++){var f=this.data.charCodeAt(d);f>65536?(b[0]=240|(1835008&f)>>>18,b[1]=128|(258048&f)>>>12,b[2]=128|(4032&f)>>>6,b[3]=128|63&f):f>2048?(b[0]=224|(61440&f)>>>12,b[1]=128|(4032&f)>>>6,b[2]=128|63&f):f>128?(b[0]=192|(1984&f)>>>6,b[1]=128|63&f):b[0]=f,this.parsedData=this.parsedData.concat(b)}this.parsedData.length!=this.data.length&&(this.parsedData.unshift(191),this.parsedData.unshift(187),this.parsedData.unshift(239))}function b(a,b){this.typeNumber=a,this.errorCorrectLevel=b,this.modules=null,this.moduleCount=0,this.dataCache=null,this.dataList=[]}function i(a,b){if(void 0==a.length)throw new Error(a.length+"/"+b);for(var c=0;c<a.length&&0==a[c];)c++;this.num=new Array(a.length-c+b);for(var d=0;d<a.length-c;d++)this.num[d]=a[d+c]}function j(a,b){this.totalCount=a,this.dataCount=b}function k(){this.buffer=[],this.length=0}function m(){return"undefined"!=typeof CanvasRenderingContext2D}function n(){var a=!1,b=navigator.userAgent;return/android/i.test(b)&&(a=!0,aMat=b.toString().match(/android ([0-9]\.[0-9])/i),aMat&&aMat[1]&&(a=parseFloat(aMat[1]))),a}function r(a,b){for(var c=1,e=s(a),f=0,g=l.length;g>=f;f++){var h=0;switch(b){case d.L:h=l[f][0];break;case d.M:h=l[f][1];break;case d.Q:h=l[f][2];break;case d.H:h=l[f][3]}if(h>=e)break;c++}if(c>l.length)throw new Error("Too long data");return c}function s(a){var b=encodeURI(a).toString().replace(/\%[0-9a-fA-F]{2}/g,"a");return b.length+(b.length!=a?3:0)}a.prototype={getLength:function(){return this.parsedData.length},write:function(a){for(var b=0,c=this.parsedData.length;c>b;b++)a.put(this.parsedData[b],8)}},b.prototype={addData:function(b){var c=new a(b);this.dataList.push(c),this.dataCache=null},isDark:function(a,b){if(0>a||this.moduleCount<=a||0>b||this.moduleCount<=b)throw new Error(a+","+b);return this.modules[a][b]},getModuleCount:function(){return this.moduleCount},make:function(){this.makeImpl(!1,this.getBestMaskPattern())},makeImpl:function(a,c){this.moduleCount=4*this.typeNumber+17,this.modules=new Array(this.moduleCount);for(var d=0;d<this.moduleCount;d++){this.modules[d]=new Array(this.moduleCount);for(var e=0;e<this.moduleCount;e++)this.modules[d][e]=null}this.setupPositionProbePattern(0,0),this.setupPositionProbePattern(this.moduleCount-7,0),this.setupPositionProbePattern(0,this.moduleCount-7),this.setupPositionAdjustPattern(),this.setupTimingPattern(),this.setupTypeInfo(a,c),this.typeNumber>=7&&this.setupTypeNumber(a),null==this.dataCache&&(this.dataCache=b.createData(this.typeNumber,this.errorCorrectLevel,this.dataList)),this.mapData(this.dataCache,c)},setupPositionProbePattern:function(a,b){for(var c=-1;7>=c;c++)if(!(-1>=a+c||this.moduleCount<=a+c))for(var d=-1;7>=d;d++)-1>=b+d||this.moduleCount<=b+d||(this.modules[a+c][b+d]=c>=0&&6>=c&&(0==d||6==d)||d>=0&&6>=d&&(0==c||6==c)||c>=2&&4>=c&&d>=2&&4>=d?!0:!1)},getBestMaskPattern:function(){for(var a=0,b=0,c=0;8>c;c++){this.makeImpl(!0,c);var d=f.getLostPoint(this);(0==c||a>d)&&(a=d,b=c)}return b},createMovieClip:function(a,b,c){var d=a.createEmptyMovieClip(b,c),e=1;this.make();for(var f=0;f<this.modules.length;f++)for(var g=f*e,h=0;h<this.modules[f].length;h++){var i=h*e,j=this.modules[f][h];j&&(d.beginFill(0,100),d.moveTo(i,g),d.lineTo(i+e,g),d.lineTo(i+e,g+e),d.lineTo(i,g+e),d.endFill())}return d},setupTimingPattern:function(){for(var a=8;a<this.moduleCount-8;a++)null==this.modules[a][6]&&(this.modules[a][6]=0==a%2);for(var b=8;b<this.moduleCount-8;b++)null==this.modules[6][b]&&(this.modules[6][b]=0==b%2)},setupPositionAdjustPattern:function(){for(var a=f.getPatternPosition(this.typeNumber),b=0;b<a.length;b++)for(var c=0;c<a.length;c++){var d=a[b],e=a[c];if(null==this.modules[d][e])for(var g=-2;2>=g;g++)for(var h=-2;2>=h;h++)this.modules[d+g][e+h]=-2==g||2==g||-2==h||2==h||0==g&&0==h?!0:!1}},setupTypeNumber:function(a){for(var b=f.getBCHTypeNumber(this.typeNumber),c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[Math.floor(c/3)][c%3+this.moduleCount-8-3]=d}for(var c=0;18>c;c++){var d=!a&&1==(1&b>>c);this.modules[c%3+this.moduleCount-8-3][Math.floor(c/3)]=d}},setupTypeInfo:function(a,b){for(var c=this.errorCorrectLevel<<3|b,d=f.getBCHTypeInfo(c),e=0;15>e;e++){var g=!a&&1==(1&d>>e);6>e?this.modules[e][8]=g:8>e?this.modules[e+1][8]=g:this.modules[this.moduleCount-15+e][8]=g}for(var e=0;15>e;e++){var g=!a&&1==(1&d>>e);8>e?this.modules[8][this.moduleCount-e-1]=g:9>e?this.modules[8][15-e-1+1]=g:this.modules[8][15-e-1]=g}this.modules[this.moduleCount-8][8]=!a},mapData:function(a,b){for(var c=-1,d=this.moduleCount-1,e=7,g=0,h=this.moduleCount-1;h>0;h-=2)for(6==h&&h--;;){for(var i=0;2>i;i++)if(null==this.modules[d][h-i]){var j=!1;g<a.length&&(j=1==(1&a[g]>>>e));var k=f.getMask(b,d,h-i);k&&(j=!j),this.modules[d][h-i]=j,e--,-1==e&&(g++,e=7)}if(d+=c,0>d||this.moduleCount<=d){d-=c,c=-c;break}}}},b.PAD0=236,b.PAD1=17,b.createData=function(a,c,d){for(var e=j.getRSBlocks(a,c),g=new k,h=0;h<d.length;h++){var i=d[h];g.put(i.mode,4),g.put(i.getLength(),f.getLengthInBits(i.mode,a)),i.write(g)}for(var l=0,h=0;h<e.length;h++)l+=e[h].dataCount;if(g.getLengthInBits()>8*l)throw new Error("code length overflow. ("+g.getLengthInBits()+">"+8*l+")");for(g.getLengthInBits()+4<=8*l&&g.put(0,4);0!=g.getLengthInBits()%8;)g.putBit(!1);for(;;){if(g.getLengthInBits()>=8*l)break;if(g.put(b.PAD0,8),g.getLengthInBits()>=8*l)break;g.put(b.PAD1,8)}return b.createBytes(g,e)},b.createBytes=function(a,b){for(var c=0,d=0,e=0,g=new Array(b.length),h=new Array(b.length),j=0;j<b.length;j++){var k=b[j].dataCount,l=b[j].totalCount-k;d=Math.max(d,k),e=Math.max(e,l),g[j]=new Array(k);for(var m=0;m<g[j].length;m++)g[j][m]=255&a.buffer[m+c];c+=k;var n=f.getErrorCorrectPolynomial(l),o=new i(g[j],n.getLength()-1),p=o.mod(n);h[j]=new Array(n.getLength()-1);for(var m=0;m<h[j].length;m++){var q=m+p.getLength()-h[j].length;h[j][m]=q>=0?p.get(q):0}}for(var r=0,m=0;m<b.length;m++)r+=b[m].totalCount;for(var s=new Array(r),t=0,m=0;d>m;m++)for(var j=0;j<b.length;j++)m<g[j].length&&(s[t++]=g[j][m]);for(var m=0;e>m;m++)for(var j=0;j<b.length;j++)m<h[j].length&&(s[t++]=h[j][m]);return s};for(var c={MODE_NUMBER:1,MODE_ALPHA_NUM:2,MODE_8BIT_BYTE:4,MODE_KANJI:8},d={L:1,M:0,Q:3,H:2},e={PATTERN000:0,PATTERN001:1,PATTERN010:2,PATTERN011:3,PATTERN100:4,PATTERN101:5,PATTERN110:6,PATTERN111:7},f={PATTERN_POSITION_TABLE:[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],G15:1335,G18:7973,G15_MASK:21522,getBCHTypeInfo:function(a){for(var b=a<<10;f.getBCHDigit(b)-f.getBCHDigit(f.G15)>=0;)b^=f.G15<<f.getBCHDigit(b)-f.getBCHDigit(f.G15);return(a<<10|b)^f.G15_MASK},getBCHTypeNumber:function(a){for(var b=a<<12;f.getBCHDigit(b)-f.getBCHDigit(f.G18)>=0;)b^=f.G18<<f.getBCHDigit(b)-f.getBCHDigit(f.G18);return a<<12|b},getBCHDigit:function(a){for(var b=0;0!=a;)b++,a>>>=1;return b},getPatternPosition:function(a){return f.PATTERN_POSITION_TABLE[a-1]},getMask:function(a,b,c){switch(a){case e.PATTERN000:return 0==(b+c)%2;case e.PATTERN001:return 0==b%2;case e.PATTERN010:return 0==c%3;case e.PATTERN011:return 0==(b+c)%3;case e.PATTERN100:return 0==(Math.floor(b/2)+Math.floor(c/3))%2;case e.PATTERN101:return 0==b*c%2+b*c%3;case e.PATTERN110:return 0==(b*c%2+b*c%3)%2;case e.PATTERN111:return 0==(b*c%3+(b+c)%2)%2;default:throw new Error("bad maskPattern:"+a)}},getErrorCorrectPolynomial:function(a){for(var b=new i([1],0),c=0;a>c;c++)b=b.multiply(new i([1,g.gexp(c)],0));return b},getLengthInBits:function(a,b){if(b>=1&&10>b)switch(a){case c.MODE_NUMBER:return 10;case c.MODE_ALPHA_NUM:return 9;case c.MODE_8BIT_BYTE:return 8;case c.MODE_KANJI:return 8;default:throw new Error("mode:"+a)}else if(27>b)switch(a){case c.MODE_NUMBER:return 12;case c.MODE_ALPHA_NUM:return 11;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 10;default:throw new Error("mode:"+a)}else{if(!(41>b))throw new Error("type:"+b);switch(a){case c.MODE_NUMBER:return 14;case c.MODE_ALPHA_NUM:return 13;case c.MODE_8BIT_BYTE:return 16;case c.MODE_KANJI:return 12;default:throw new Error("mode:"+a)}}},getLostPoint:function(a){for(var b=a.getModuleCount(),c=0,d=0;b>d;d++)for(var e=0;b>e;e++){for(var f=0,g=a.isDark(d,e),h=-1;1>=h;h++)if(!(0>d+h||d+h>=b))for(var i=-1;1>=i;i++)0>e+i||e+i>=b||(0!=h||0!=i)&&g==a.isDark(d+h,e+i)&&f++;f>5&&(c+=3+f-5)}for(var d=0;b-1>d;d++)for(var e=0;b-1>e;e++){var j=0;a.isDark(d,e)&&j++,a.isDark(d+1,e)&&j++,a.isDark(d,e+1)&&j++,a.isDark(d+1,e+1)&&j++,(0==j||4==j)&&(c+=3)}for(var d=0;b>d;d++)for(var e=0;b-6>e;e++)a.isDark(d,e)&&!a.isDark(d,e+1)&&a.isDark(d,e+2)&&a.isDark(d,e+3)&&a.isDark(d,e+4)&&!a.isDark(d,e+5)&&a.isDark(d,e+6)&&(c+=40);for(var e=0;b>e;e++)for(var d=0;b-6>d;d++)a.isDark(d,e)&&!a.isDark(d+1,e)&&a.isDark(d+2,e)&&a.isDark(d+3,e)&&a.isDark(d+4,e)&&!a.isDark(d+5,e)&&a.isDark(d+6,e)&&(c+=40);for(var k=0,e=0;b>e;e++)for(var d=0;b>d;d++)a.isDark(d,e)&&k++;var l=Math.abs(100*k/b/b-50)/5;return c+=10*l}},g={glog:function(a){if(1>a)throw new Error("glog("+a+")");return g.LOG_TABLE[a]},gexp:function(a){for(;0>a;)a+=255;for(;a>=256;)a-=255;return g.EXP_TABLE[a]},EXP_TABLE:new Array(256),LOG_TABLE:new Array(256)},h=0;8>h;h++)g.EXP_TABLE[h]=1<<h;for(var h=8;256>h;h++)g.EXP_TABLE[h]=g.EXP_TABLE[h-4]^g.EXP_TABLE[h-5]^g.EXP_TABLE[h-6]^g.EXP_TABLE[h-8];for(var h=0;255>h;h++)g.LOG_TABLE[g.EXP_TABLE[h]]=h;i.prototype={get:function(a){return this.num[a]},getLength:function(){return this.num.length},multiply:function(a){for(var b=new Array(this.getLength()+a.getLength()-1),c=0;c<this.getLength();c++)for(var d=0;d<a.getLength();d++)b[c+d]^=g.gexp(g.glog(this.get(c))+g.glog(a.get(d)));return new i(b,0)},mod:function(a){if(this.getLength()-a.getLength()<0)return this;for(var b=g.glog(this.get(0))-g.glog(a.get(0)),c=new Array(this.getLength()),d=0;d<this.getLength();d++)c[d]=this.get(d);for(var d=0;d<a.getLength();d++)c[d]^=g.gexp(g.glog(a.get(d))+b);return new i(c,0).mod(a)}},j.RS_BLOCK_TABLE=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],j.getRSBlocks=function(a,b){var c=j.getRsBlockTable(a,b);if(void 0==c)throw new Error("bad rs block @ typeNumber:"+a+"/errorCorrectLevel:"+b);for(var d=c.length/3,e=[],f=0;d>f;f++)for(var g=c[3*f+0],h=c[3*f+1],i=c[3*f+2],k=0;g>k;k++)e.push(new j(h,i));return e},j.getRsBlockTable=function(a,b){switch(b){case d.L:return j.RS_BLOCK_TABLE[4*(a-1)+0];case d.M:return j.RS_BLOCK_TABLE[4*(a-1)+1];case d.Q:return j.RS_BLOCK_TABLE[4*(a-1)+2];case d.H:return j.RS_BLOCK_TABLE[4*(a-1)+3];default:return void 0}},k.prototype={get:function(a){var b=Math.floor(a/8);return 1==(1&this.buffer[b]>>>7-a%8)},put:function(a,b){for(var c=0;b>c;c++)this.putBit(1==(1&a>>>b-c-1))},getLengthInBits:function(){return this.length},putBit:function(a){var b=Math.floor(this.length/8);this.buffer.length<=b&&this.buffer.push(0),a&&(this.buffer[b]|=128>>>this.length%8),this.length++}};var l=[[17,14,11,7],[32,26,20,14],[53,42,32,24],[78,62,46,34],[106,84,60,44],[134,106,74,58],[154,122,86,64],[192,152,108,84],[230,180,130,98],[271,213,151,119],[321,251,177,137],[367,287,203,155],[425,331,241,177],[458,362,258,194],[520,412,292,220],[586,450,322,250],[644,504,364,280],[718,560,394,310],[792,624,442,338],[858,666,482,382],[929,711,509,403],[1003,779,565,439],[1091,857,611,461],[1171,911,661,511],[1273,997,715,535],[1367,1059,751,593],[1465,1125,805,625],[1528,1190,868,658],[1628,1264,908,698],[1732,1370,982,742],[1840,1452,1030,790],[1952,1538,1112,842],[2068,1628,1168,898],[2188,1722,1228,958],[2303,1809,1283,983],[2431,1911,1351,1051],[2563,1989,1423,1093],[2699,2099,1499,1139],[2809,2213,1579,1219],[2953,2331,1663,1273]],o=function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){function g(a,b){var c=document.createElementNS("http://www.w3.org/2000/svg",a);for(var d in b)b.hasOwnProperty(d)&&c.setAttribute(d,b[d]);return c}var b=this._htOption,c=this._el,d=a.getModuleCount();Math.floor(b.width/d),Math.floor(b.height/d),this.clear();var h=g("svg",{viewBox:"0 0 "+String(d)+" "+String(d),width:"100%",height:"100%",fill:b.colorLight});h.setAttributeNS("http://www.w3.org/2000/xmlns/","xmlns:xlink","http://www.w3.org/1999/xlink"),c.appendChild(h),h.appendChild(g("rect",{fill:b.colorDark,width:"1",height:"1",id:"template"}));for(var i=0;d>i;i++)for(var j=0;d>j;j++)if(a.isDark(i,j)){var k=g("use",{x:String(i),y:String(j)});k.setAttributeNS("http://www.w3.org/1999/xlink","href","#template"),h.appendChild(k)}},a.prototype.clear=function(){for(;this._el.hasChildNodes();)this._el.removeChild(this._el.lastChild)},a}(),p="svg"===document.documentElement.tagName.toLowerCase(),q=p?o:m()?function(){function a(){this._elImage.src=this._elCanvas.toDataURL("image/png"),this._elImage.style.display="block",this._elCanvas.style.display="none"}function d(a,b){var c=this;if(c._fFail=b,c._fSuccess=a,null===c._bSupportDataURI){var d=document.createElement("img"),e=function(){c._bSupportDataURI=!1,c._fFail&&_fFail.call(c)},f=function(){c._bSupportDataURI=!0,c._fSuccess&&c._fSuccess.call(c)};return d.onabort=e,d.onerror=e,d.onload=f,d.src="data:image/gif;base64,iVBORw0KGgoAAAANSUhEUgAAAAUAAAAFCAYAAACNbyblAAAAHElEQVQI12P4//8/w38GIAXDIBKE0DHxgljNBAAO9TXL0Y4OHwAAAABJRU5ErkJggg==",void 0}c._bSupportDataURI===!0&&c._fSuccess?c._fSuccess.call(c):c._bSupportDataURI===!1&&c._fFail&&c._fFail.call(c)}if(this._android&&this._android<=2.1){var b=1/window.devicePixelRatio,c=CanvasRenderingContext2D.prototype.drawImage;CanvasRenderingContext2D.prototype.drawImage=function(a,d,e,f,g,h,i,j){if("nodeName"in a&&/img/i.test(a.nodeName))for(var l=arguments.length-1;l>=1;l--)arguments[l]=arguments[l]*b;else"undefined"==typeof j&&(arguments[1]*=b,arguments[2]*=b,arguments[3]*=b,arguments[4]*=b);c.apply(this,arguments)}}var e=function(a,b){this._bIsPainted=!1,this._android=n(),this._htOption=b,this._elCanvas=document.createElement("canvas"),this._elCanvas.width=b.width,this._elCanvas.height=b.height,a.appendChild(this._elCanvas),this._el=a,this._oContext=this._elCanvas.getContext("2d"),this._bIsPainted=!1,this._elImage=document.createElement("img"),this._elImage.style.display="none",this._el.appendChild(this._elImage),this._bSupportDataURI=null};return e.prototype.draw=function(a){var b=this._elImage,c=this._oContext,d=this._htOption,e=a.getModuleCount(),f=d.width/e,g=d.height/e,h=Math.round(f),i=Math.round(g);b.style.display="none",this.clear();for(var j=0;e>j;j++)for(var k=0;e>k;k++){var l=a.isDark(j,k),m=k*f,n=j*g;c.strokeStyle=l?d.colorDark:d.colorLight,c.lineWidth=1,c.fillStyle=l?d.colorDark:d.colorLight,c.fillRect(m,n,f,g),c.strokeRect(Math.floor(m)+.5,Math.floor(n)+.5,h,i),c.strokeRect(Math.ceil(m)-.5,Math.ceil(n)-.5,h,i)}this._bIsPainted=!0},e.prototype.makeImage=function(){this._bIsPainted&&d.call(this,a)},e.prototype.isPainted=function(){return this._bIsPainted},e.prototype.clear=function(){this._oContext.clearRect(0,0,this._elCanvas.width,this._elCanvas.height),this._bIsPainted=!1},e.prototype.round=function(a){return a?Math.floor(1e3*a)/1e3:a},e}():function(){var a=function(a,b){this._el=a,this._htOption=b};return a.prototype.draw=function(a){for(var b=this._htOption,c=this._el,d=a.getModuleCount(),e=Math.floor(b.width/d),f=Math.floor(b.height/d),g=['<table style="border:0;border-collapse:collapse;">'],h=0;d>h;h++){g.push("<tr>");for(var i=0;d>i;i++)g.push('<td style="border:0;border-collapse:collapse;padding:0;margin:0;width:'+e+"px;height:"+f+"px;background-color:"+(a.isDark(h,i)?b.colorDark:b.colorLight)+';"></td>');g.push("</tr>")}g.push("</table>"),c.innerHTML=g.join("");var j=c.childNodes[0],k=(b.width-j.offsetWidth)/2,l=(b.height-j.offsetHeight)/2;k>0&&l>0&&(j.style.margin=l+"px "+k+"px")},a.prototype.clear=function(){this._el.innerHTML=""},a}();QRCode=function(a,b){if(this._htOption={width:256,height:256,typeNumber:4,colorDark:"#000000",colorLight:"#ffffff",correctLevel:d.H},"string"==typeof b&&(b={text:b}),b)for(var c in b)this._htOption[c]=b[c];"string"==typeof a&&(a=document.getElementById(a)),this._android=n(),this._el=a,this._oQRCode=null,this._oDrawing=new q(this._el,this._htOption),this._htOption.text&&this.makeCode(this._htOption.text)},QRCode.prototype.makeCode=function(a){this._oQRCode=new b(r(a,this._htOption.correctLevel),this._htOption.correctLevel),this._oQRCode.addData(a),this._oQRCode.make(),this._el.title=a,this._oDrawing.draw(this._oQRCode),this.makeImage()},QRCode.prototype.makeImage=function(){"function"==typeof this._oDrawing.makeImage&&(!this._android||this._android>=3)&&this._oDrawing.makeImage()},QRCode.prototype.clear=function(){this._oDrawing.clear()},QRCode.CorrectLevel=d}();</script>
+<style>
+:root{--navy:#1E3A5F;--green:#15803D;--greenbg:#E7F5EC;--red:#B91C1C;--redbg:#FDECEC;--amber:#D97706;--bg:#EDF1F7;--card:#fff;--ink:#1F2937;--muted:#63707F;--line:#CBD5E1;--radius:16px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body{margin:0;font-family:Arial,system-ui,sans-serif;background:var(--bg);color:var(--ink);min-height:100vh}
+button{font-family:inherit;cursor:pointer}
+.app{max-width:480px;margin:0 auto;padding:12px 12px 30px}
+@media(min-width:640px){body{padding:22px 0}.app{background:#F8FAFC;border:1px solid var(--line);border-radius:24px;box-shadow:0 18px 50px rgba(30,58,95,.22)}}
+.brand{display:flex;align-items:center;gap:10px;margin:2px 2px 12px}
+.badge{width:44px;height:44px;border-radius:12px;background:var(--navy);color:#fff;font-weight:bold;font-size:19px;display:flex;align-items:center;justify-content:center}
+.brand h1{font-size:16px;margin:0;color:var(--navy)}
+.brand p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+.qrbtn{margin-left:auto;background:#fff;border:1.5px solid var(--navy);color:var(--navy);border-radius:12px;padding:9px 11px;font-size:13px;font-weight:bold;min-height:44px}
+.screen{display:none}.screen.active{display:block;animation:fade .25s ease}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.hero{background:var(--navy);color:#fff;border-radius:var(--radius);padding:20px 18px}
+.hero .kick{font-size:11px;letter-spacing:1.6px;font-weight:bold;color:#FBBF24;text-transform:uppercase}
+.hero h2{margin:8px 0;font-size:25px;line-height:1.2}
+.hero p{margin:0;font-size:14.5px;line-height:1.55;color:#D8E3F2}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:7px 11px;font-size:12.5px}
+.chip b{color:#FBBF24}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
+.card h3{margin:0 0 10px;font-size:16px;color:var(--navy)}
+.how div{display:flex;gap:10px;align-items:flex-start;margin:9px 0;font-size:14px;line-height:1.45}
+.how .ic{flex:0 0 30px;height:30px;border-radius:9px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:15px;font-weight:bold;color:var(--navy)}
+label.lbl{display:block;font-size:13px;font-weight:bold;color:var(--navy);margin-bottom:7px}
+input[type=text]{width:100%;padding:13px 14px;font-size:16px;border:1.5px solid var(--line);border-radius:12px}
+.bigbtn{width:100%;min-height:56px;border:none;border-radius:14px;background:var(--green);color:#fff;font-size:17px;font-weight:bold;margin-top:12px;box-shadow:0 6px 16px rgba(21,128,61,.3)}
+.bigbtn:active{transform:scale(.98)}.bigbtn:disabled{opacity:.45;box-shadow:none}
+.ghostbtn{width:100%;min-height:50px;border-radius:14px;background:#fff;border:1.5px solid var(--navy);color:var(--navy);font-size:15px;font-weight:bold;margin-top:10px}
+.smallnote{font-size:11.5px;color:var(--muted);line-height:1.5;margin-top:10px;text-align:center}
+.stagehead{background:var(--navy);color:#fff;border-radius:14px;padding:12px 14px}
+body.future .stagehead{background:var(--green)}
+.stagehead .st{font-size:11px;letter-spacing:1px;color:#FBBF24;font-weight:bold}
+.stagehead h2{margin:4px 0 2px;font-size:18px;line-height:1.25}
+.stagehead p{margin:0;font-size:12.5px;color:#D8E3F2;line-height:1.45}
+body.future .stagehead p{color:#D9F2E3}
+.prog{display:flex;gap:6px;margin-top:12px}
+.prog span{flex:1;height:8px;border-radius:99px;background:#D6DEE8}
+.prog span.on{background:var(--amber)} .prog span.done{background:var(--green)}
+.taha{display:flex;gap:10px;align-items:flex-start;margin-top:10px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px}
+.taha.angry{border-color:var(--red);background:var(--redbg);animation:shake .35s ease}
+.taha.happy{border-color:var(--green);background:var(--greenbg)}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}50%{transform:translateX(5px)}75%{transform:translateX(-3px)}}
+.taha svg{flex:0 0 72px}
+.bubble{font-size:13.5px;line-height:1.5;min-width:0}
+.bubble b{color:var(--navy)} .taha.angry .bubble b{color:var(--red)} .taha.happy .bubble b{color:var(--green)}
+.panel{background:#fff;border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;margin-top:12px}
+.instr{font-size:14px;color:var(--muted);line-height:1.55;margin:0 0 12px}
+.partbox{display:flex;align-items:center;gap:14px;background:var(--bg);border:1.5px dashed var(--line);border-radius:14px;padding:16px;min-height:110px}
+.partbox svg{flex:0 0 96px;max-width:96px}
+#partName{font-weight:bold;font-size:16px;color:var(--navy)}
+#partTag{display:inline-block;margin-top:6px;font-size:12.5px;font-weight:bold;padding:5px 10px;border-radius:999px;background:#E2E8F0;color:#475569}
+#partTag.bad{background:var(--redbg);color:var(--red);border:1px solid var(--red)}
+#partTag.good{background:var(--greenbg);color:var(--green);border:1px solid var(--green)}
+.btnrow{display:flex;gap:10px;margin-top:14px}
+.btn{flex:1;min-height:58px;border-radius:14px;font-size:15.5px;font-weight:bold;border:none;color:#fff;padding:0 8px}
+.btn.scrap{background:var(--red)} .btn.line{background:var(--green)} .btn.freze{background:var(--amber);width:100%}
+.btn:active{transform:scale(.97)} .btn:disabled{opacity:.45}
+.feedback{font-size:14px;font-weight:bold;text-align:center;min-height:22px;margin-top:12px}
+.feedback.ok{color:var(--green)} .feedback.err{color:var(--red)}
+.crate{background:#334155;border-radius:12px;padding:14px 8px}
+.crategrid{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;min-height:52px;align-items:center}
+.crategrid svg{width:36px;height:27px}
+.cratetag{text-align:center;color:#FDE68A;font-size:13px;font-weight:bold;margin-top:9px;min-height:18px}
+.pad{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin-top:14px}
+.pad button{min-height:52px;border-radius:12px;border:1.5px solid var(--line);background:#fff;font-size:18px;font-weight:bold;color:var(--navy);padding:0}
+.pad button.right{background:var(--greenbg);border-color:var(--green);color:var(--green)}
+.pad button.wrong{background:var(--redbg);border-color:var(--red);color:var(--red)}
+.scanbar{height:30px;border-radius:8px;background:repeating-linear-gradient(90deg,#1F2937 0 3px,#fff 3px 6px,#1F2937 6px 11px,#fff 11px 13px);border:1px solid var(--line);opacity:.25;margin-top:12px}
+.scanbar.on{opacity:1}
+.wip{height:20px;background:#E2E8F0;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+.wipfill{height:100%;width:50%;background:var(--amber);transition:width .25s ease}
+.bigcount{font-size:28px;font-weight:bold;color:var(--navy);text-align:center;margin:10px 0 2px}
+body.future{background:#EAF4EE}
+.kz{width:100%;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:13px;margin-top:10px;display:flex;gap:11px;align-items:flex-start}
+.kz .kick2{flex:0 0 34px;height:34px;border-radius:10px;background:var(--bg);border:1.5px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:17px}
+.kz h4{margin:0 0 4px;font-size:14.5px;color:var(--navy);padding-right:48px}
+.kz p{margin:0;font-size:12.5px;line-height:1.45;color:var(--muted)}
+.kz .cost{position:absolute;right:auto}
+.kz.sel{border-color:var(--green);background:var(--greenbg)}
+.kz.sel .kick2{background:var(--green);color:#fff;border-color:var(--green)}
+.kz.off{opacity:.42}
+.kzwrap{position:relative}
+.costbadge{position:absolute;top:12px;right:12px;font-size:12px;font-weight:bold;color:var(--navy);background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 8px}
+.kz.sel .costbadge{background:var(--green);color:#fff;border-color:var(--green)}
+table.cmp{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:8px}
+table.cmp th,table.cmp td{border:1px solid var(--line);padding:8px 6px;text-align:center}
+table.cmp th{background:var(--navy);color:#fff;font-size:11.5px}
+body.future table.cmp th{background:var(--green)}
+table.cmp td:first-child{text-align:left;font-weight:bold;color:var(--navy)}
+table.cmp tr:nth-child(even) td{background:#F8FAFC}
+.realbox{background:var(--navy);color:#fff;border-radius:14px;padding:14px;margin-top:12px;font-size:12.5px;line-height:1.6}
+.realbox b{color:#FBBF24}
+#qrOverlay{display:none;position:fixed;inset:0;background:rgba(15,23,42,.94);z-index:50;align-items:center;justify-content:center;padding:20px}
+#qrOverlay.show{display:flex}
+.qrcard{background:#fff;border-radius:20px;padding:24px;text-align:center;max-width:340px;width:100%}
+.qrcard h3{margin:0 0 6px;color:var(--navy);font-size:18px}
+.qrcard p{margin:0 0 14px;font-size:13px;color:var(--muted);line-height:1.45}
+#qrcode{display:flex;justify-content:center;min-height:220px;align-items:center}
+#qrUrl{font-size:11px;color:var(--navy);word-break:break-all;margin-top:12px}
+.gtimer{display:flex;align-items:center;gap:10px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:9px 12px;margin-top:10px}
+.gtimer .lbl2{font-size:12px;font-weight:bold;color:var(--navy);white-space:nowrap}
+.gtimer .bar{flex:1;height:12px;background:#E2E8F0;border-radius:99px;overflow:hidden}
+.gtimer #tmFill{height:100%;width:100%;background:var(--green);transition:width .1s linear}
+.gtimer #tmNum{font-weight:bold;font-size:15px;color:var(--navy);min-width:52px;text-align:right}
+.brlist{margin:12px 0 0;padding-left:20px;line-height:1.6;font-size:14.5px;color:#D8E3F2}
+.brlist li{margin:5px 0}
+.brsure{display:inline-block;margin-top:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:999px;padding:7px 13px;font-size:13px;font-weight:bold;color:#FDE68A}
+#timeDiffSummary{margin-top:10px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.4);border-radius:12px;padding:10px 12px;font-size:14px;line-height:1.5}
+/* --- v3: geçiş ekranı --- */
+.transwrap{display:block;padding:14px 0 0}
+.transcard{width:100%;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:20px 18px;text-align:left;border-top:5px solid var(--green)}
+.transcard .tk{font-size:11px;letter-spacing:1.4px;font-weight:bold;color:var(--amber)}
+.transcard h3{font-size:20px;margin:8px 0;color:var(--navy);line-height:1.3}
+.transcard p{font-size:14px;line-height:1.6;color:var(--muted);margin:0}
+.tmeta{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.tmeta span{flex:1 1 88px;background:#F1F5F9;border:1px solid var(--line);border-radius:11px;padding:8px 6px;font-size:11px;font-weight:bold;color:var(--muted);text-align:center;line-height:1.3}
+.tmeta b{display:block;font-size:17px;margin-top:4px;color:var(--navy)}
+/* --- v3: canlı hat --- */
+.linestrip{display:flex;gap:3px;align-items:stretch}
+.stn{flex:1;border:1.5px solid var(--line);border-radius:9px;padding:6px 4px;background:#F8FAFC;text-align:center;min-width:0}
+.stn b{display:block;font-size:9px;line-height:1.2;color:var(--navy);min-height:32px;display:flex;align-items:center;justify-content:center}
+.stn i{font-style:normal;font-size:9px;color:var(--muted);display:block;margin-top:3px}
+.stn.hot{border-color:var(--red);background:var(--redbg);animation:pulse 1.6s infinite}
+.stn.hot b{color:var(--red)}
+.stn.hot i{color:var(--red);font-weight:bold}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(185,28,28,.25)}50%{box-shadow:0 0 0 5px rgba(185,28,28,0)}}
+.arrow{flex:0 0 8px;align-self:center;color:var(--muted);font-size:10px;text-align:center}
+.bars{display:flex;gap:6px;align-items:flex-end;height:104px;position:relative;padding-top:14px;margin-top:12px}
+.bar{flex:1;background:#93A9C4;border-radius:4px 4px 0 0;height:10%;transition:height .5s ease;position:relative}
+.bar.hot{background:var(--red)}
+.bar span{position:absolute;top:-14px;left:0;right:0;text-align:center;font-size:8.5px;font-weight:bold;color:var(--navy)}
+.bar.hot span{color:var(--red)}
+.taktline{position:absolute;left:0;right:0;bottom:66%;border-top:2px dashed var(--red);z-index:2}
+.taktline span{position:absolute;right:0;top:-13px;font-size:8.5px;font-weight:bold;color:var(--red);background:#fff;padding:0 3px}
+.barlbl{display:flex;gap:6px;margin-top:4px;font-size:8px;color:var(--muted);text-align:center;line-height:1.2}
+.barlbl span{flex:1;min-width:0}
+.qdots{display:flex;flex-wrap:wrap;gap:4px;min-height:24px;margin-top:8px}
+.qdot{width:13px;height:13px;border-radius:3px;background:var(--amber)}
+.qdot.new{animation:pop .35s ease}
+@keyframes pop{from{transform:scale(.2);opacity:0}to{transform:scale(1);opacity:1}}
+.qmore{font-size:11px;font-weight:bold;color:var(--red);align-self:center}
+/* --- v3: teşhis --- */
+.stnbtn{width:100%;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:10px;font-size:13.5px;color:var(--ink)}
+.stnbtn .no{flex:0 0 26px;height:26px;border-radius:8px;background:var(--bg);border:1px solid var(--line);display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:12px;color:var(--navy)}
+.stnbtn .ct{margin-left:auto;font-weight:bold;font-size:12px;color:var(--navy);white-space:nowrap}
+.stnbtn.ok{border-color:var(--green);background:var(--greenbg)}
+.stnbtn.no2{border-color:var(--red);background:var(--redbg)}
+/* --- v3: bütçe --- */
+.budget{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px;font-size:12.5px;font-weight:bold;color:var(--navy)}
+.budget b{font-size:19px;color:var(--green)}
+/* --- v3: A3 --- */
+.a3q{background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:14px;margin-top:10px}
+.a3q h4{margin:0 0 4px;font-size:14px;color:var(--navy)}
+.a3q .hint{font-size:11.5px;color:var(--muted);margin:0 0 6px}
+.a3opt{width:100%;text-align:left;background:#F8FAFC;border:1.5px solid var(--line);border-radius:11px;padding:10px 11px;margin-top:7px;font-size:13px;line-height:1.4;color:var(--ink)}
+.a3opt.ok{border-color:var(--green);background:var(--greenbg)}
+.a3opt.no{border-color:var(--red);background:var(--redbg)}
+.a3stamp{text-align:center;background:var(--greenbg);border:2px dashed var(--green);border-radius:14px;padding:12px;margin-top:12px;color:var(--green);font-weight:bold;font-size:14px}
+/* --- v3: bildirim --- */
+#toast{position:fixed;left:50%;top:12px;transform:translate(-50%,-160%);z-index:60;background:#7F1D1D;color:#fff;border-radius:12px;padding:11px 14px;font-size:13px;font-weight:bold;max-width:88vw;box-shadow:0 10px 24px rgba(0,0,0,.3);transition:transform .3s ease;text-align:center;line-height:1.4}
+#toast.show{transform:translate(-50%,0)}
+@media(max-width:360px){.stn b{font-size:8px;min-height:34px}.bar span{font-size:7.5px}.barlbl{font-size:7px}}
+</style>
+</head>
+<body>
+<div class="app">
+  <div class="brand">
+    <div class="badge">D</div>
+    <div><h1>DOMAK POMPA — SLG200</h1><p>Salyangoz Su Pompası Hattı • Yalın Oyun v3</p></div>
+    <button class="qrbtn" id="btnQR1" type="button">▦ QR Modu</button>
+    <button class="qrbtn" id="btnSound" type="button" style="margin-left:6px;padding:9px 12px" aria-label="Taha Bey sesi aç/kapat">🔊</button>
+  </div>
+
+  <div class="gtimer" id="gtimerBox" style="display:none"><span class="lbl2">⏱ Görev Süresi</span><div class="bar"><div id="tmFill"></div></div><span id="tmNum">30 sn</span></div>
+
+  <!-- ============ INTRO ============ -->
+  <section id="scr-intro" class="screen active">
+    <div class="hero">
+      <div class="kick">Kalite Yönetimi Dersi • Sunum Oyunu</div>
+      <h2>Hattı gör,<br>darboğazı bul, düzelt.</h2>
+      <p>Önce SLG200 hattını izleyip kuyruğun nerede biriktiğini göreceksin. Sonra üç görevi mevcut durumda oynayacak, darboğazı kendin teşhis edecek ve elindeki bütçeyle kaizen seçeceksin. Aynı işleri gelecek durumda tekrar oynayıp farkı karnede göreceksin.</p>
+      <div class="chips">
+        <span class="chip">Tesis temposu <b>43,18 adet/gün</b></span>
+        <span class="chip">Takt <b>11,35 dk/adet</b></span>
+        <span class="chip">Darboğaz <b>Freze 14,70 dk</b></span>
+        <span class="chip">Teslim <b>1.508,41 dk</b></span>
+      </div>
+    </div>
+    <div class="card how">
+      <h3>Nasıl oynanır? (5 adım)</h3>
+      <div><span class="ic">1</span><span><b>Hattı izle:</b> Beş istasyon, kuyruk ve biriken bekleme sayaçları. Freze çevrimi taktın üzerinde.</span></div>
+      <div><span class="ic">2</span><span><b>Üç görevi oyna:</b> Döküm ayıklama, kasa sayımı, freze kuyruğu. Her görevden önce mavi açıklama kutusu çıkacak.</span></div>
+      <div><span class="ic">3</span><span><b>Darboğazı teşhis et:</b> Beş istasyondan birini seç. Doğru teşhis, doğru iyileştirme demek.</span></div>
+      <div><span class="ic">4</span><span><b>Bütçeyle kaizen seç:</b> 100 puanın var, 2-3 kart seçeceksin. Bazı kartlar kulağa iyi gelir ama darboğazı çözmez.</span></div>
+      <div><span class="ic">5</span><span><b>A3'ü kapat:</b> Problem, kök neden ve karşı önlemi sen seç; sonra karneyi gör.</span></div>
+    </div>
+    <div class="card">
+      <label class="lbl" for="playerName">Takma adın</label>
+      <input type="text" id="playerName" placeholder="ör. Vardiya Mühendisi" maxlength="24" autocomplete="off">
+      <button class="bigbtn" id="btnStart" type="button">▶ Hattı İzle ve Başla</button>
+      <button class="ghostbtn" id="btnQR2" type="button">▦ Projeksiyon QR Modu — Sınıfı Davet Et</button>
+      <p class="smallnote">Ondokuz Mayıs Üniversitesi Endüstri Mühendisliği • Kalite Yönetimi<br>Veriler: FR.ÜP.10 kayıtları, zaman etütleri, VSM analizi. Tesis temposu: 950 adet/ay (22 iş günü kabulüyle).</p>
+    </div>
+  </section>
+
+  <!-- ============ CANLI HAT ============ -->
+  <section id="scr-line" class="screen">
+    <div class="stagehead">
+      <div class="st" id="lineKick">DEĞER AKIŞI • MEVCUT DURUM</div>
+      <h2 id="lineTitle">Hattı izle: kuyruk nerede birikiyor?</h2>
+      <p id="lineSub">Beş istasyon tek hat. Freze çevrimi taktın üzerinde olduğu için kuyruk orada büyüyor.</p>
+    </div>
+    <div class="panel">
+      <div class="linestrip" id="lineStrip"></div>
+      <div class="bars" id="lineBars"><div class="taktline" id="taktLine"><span>takt 11,35</span></div></div>
+      <div class="barlbl" id="lineNames"></div>
+    </div>
+    <div class="panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:bold;color:var(--navy)">
+        <span>Freze önü kuyruk</span><span id="lineQ">6 adet</span>
+      </div>
+      <div class="qdots" id="qdots"></div>
+      <div class="smallnote" id="lineWait" style="text-align:left;margin-top:6px">Biriken bekleme: 88 dk (kuyruk × 14,70 dk)</div>
+      <div class="smallnote" id="lineTime" style="text-align:left;margin-top:2px">Temsili süre: 0 dk</div>
+    </div>
+    <button class="bigbtn" id="lineBtn" type="button">▶ Hattı 20 adım izle</button>
+    <p class="smallnote" id="lineNote">Temsili ölçek: 1 adım ≈ 1 takt (11,35 dk). 24 saat soğuma (1.440 dk) her iki durumda da sabit.</p>
+  </section>
+
+  <!-- ============ BRIEFING ============ -->
+  <section id="scr-brief" class="screen">
+    <div class="hero">
+      <div class="kick" id="brKick">GÖREV 1 / 3 • MEVCUT DURUM</div>
+      <h2 id="brTitle" style="font-size:22px">Önce açıklamayı oku, sonra başla.</h2>
+      <p style="color:#FBBF24;font-weight:bold;font-size:14px;margin-top:10px">Bu görevde ne yapacaksın?</p>
+      <ul class="brlist" id="brList"></ul>
+      <span class="brsure" id="brSure">⏱ Süre sınırı: 30 sn • Süren ölçülecek</span>
+    </div>
+    <button class="bigbtn" id="btnBriefStart" type="button">▶ Başla — Süre Başlasın</button>
+    <p class="smallnote">Süre, Başla'ya bastığın anda başlar. Görev bitiminde kaydedilir;<br>final karnesinde Tur 1 ve Tur 2 süreleri karşılaştırılır.</p>
+  </section>
+
+  <!-- ============ STAGE 1 ============ -->
+  <section id="scr-s1" class="screen">
+    <div class="stagehead"><div class="st" id="s1Kick">GÖREV 1 / 3 • MEVCUT DURUM</div><h2 id="s1Title">Kusurlu Döküm Ayıklama</h2><p id="s1Sub">Dökümden gelen gövdeleri tek tek incele. (Pareto: ilk 5 hata toplamın %60,6'sı)</p></div>
+    <div class="prog"><span id="pg1a"></span><span id="pg2a"></span><span id="pg3a"></span></div>
+    <div class="taha" id="taha1"><svg viewBox="0 0 120 112" width="72" height="67"><rect x="34" y="74" width="52" height="34" rx="9" fill="#1E3A5F"/><rect x="54" y="74" width="12" height="34" fill="#2F5597"/><rect x="36" y="70" width="48" height="8" rx="3" fill="#F2C39B"/><circle cx="60" cy="44" r="25" fill="#F2C39B" stroke="#D9A066" stroke-width="1.5"/><path d="M36 42 A24 24 0 0 1 84 42 L84 36 A24 24 0 0 0 36 36 Z" fill="#FACC15"/><rect x="30" y="40" width="60" height="6" rx="3" fill="#EAB308"/><rect x="44" y="46" width="13" height="10" rx="3" fill="none" stroke="#1F2937" stroke-width="2"/><rect x="63" y="46" width="13" height="10" rx="3" fill="none" stroke="#1F2937" stroke-width="2"/><line x1="57" y1="50" x2="63" y2="50" stroke="#1F2937" stroke-width="2"/><circle cx="50.5" cy="51" r="2" fill="#1F2937"/><circle cx="69.5" cy="51" r="2" fill="#1F2937"/><line class="browL" x1="45" y1="43" x2="56" y2="43" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/><line class="browR" x1="64" y1="43" x2="75" y2="43" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/><path class="tahaMouth" d="M50 60 Q60 65 70 60" fill="none" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/></svg><div class="bubble"><b>Taha Bey · Üretim Planlama</b><br><span class="tahaText">Etiketi iyi oku. Kusurlu parça hatta giderse test havuzundan geri döner!</span></div></div>
+    <div class="panel">
+      <p class="instr" id="s1Instr">Kırmızı etiket = kusur var → <b>Iskartaya Ayır</b>. Yeşil etiket = kusur yok → <b>Hatta Gönder</b>.</p>
+      <div class="partbox"><span id="partIcon"></span><div><div id="partName">Döküm Gövde (SLG200)</div><span id="partTag">Parça bekleniyor…</span><div style="font-size:12px;color:var(--muted);margin-top:6px" id="partProg">Parça 1 / 12</div></div></div>
+      <div class="btnrow"><button class="btn scrap" id="btnScrap" type="button">🗑 Iskartaya Ayır</button><button class="btn line" id="btnLine" type="button">Hatta Gönder ➜</button></div>
+      <div class="feedback" id="partFeed"></div>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 2 ============ -->
+  <section id="scr-s2" class="screen">
+    <div class="stagehead"><div class="st" id="s2Kick">GÖREV 2 / 3 • MEVCUT DURUM</div><h2 id="s2Title">Kasa Sayımı → ETA ERP</h2><p id="s2Sub">Taşlamadan çıkan parçalar kasaya doldu; sen sayıp ETA'ya gireceksin. (A3 problemi)</p></div>
+    <div class="prog"><span id="pg1b"></span><span id="pg2b"></span><span id="pg3b"></span></div>
+    <div class="taha" id="taha2"><svg viewBox="0 0 120 112" width="72" height="67"><rect x="34" y="74" width="52" height="34" rx="9" fill="#1E3A5F"/><rect x="54" y="74" width="12" height="34" fill="#2F5597"/><rect x="36" y="70" width="48" height="8" rx="3" fill="#F2C39B"/><circle cx="60" cy="44" r="25" fill="#F2C39B" stroke="#D9A066" stroke-width="1.5"/><path d="M36 42 A24 24 0 0 1 84 42 L84 36 A24 24 0 0 0 36 36 Z" fill="#FACC15"/><rect x="30" y="40" width="60" height="6" rx="3" fill="#EAB308"/><rect x="44" y="46" width="13" height="10" rx="3" fill="none" stroke="#1F2937" stroke-width="2"/><rect x="63" y="46" width="13" height="10" rx="3" fill="none" stroke="#1F2937" stroke-width="2"/><line x1="57" y1="50" x2="63" y2="50" stroke="#1F2937" stroke-width="2"/><circle cx="50.5" cy="51" r="2" fill="#1F2937"/><circle cx="69.5" cy="51" r="2" fill="#1F2937"/><line class="browL" x1="45" y1="43" x2="56" y2="43" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/><line class="browR" x1="64" y1="43" x2="75" y2="43" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/><path class="tahaMouth" d="M50 60 Q60 65 70 60" fill="none" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/></svg><div class="bubble"><b>Taha Bey · Üretim Planlama</b><br><span class="tahaText">Kasayı dikkatli say. Yanlış adet ETA stoğunu bozar, düzeltmesi zordur!</span></div></div>
+    <div class="panel">
+      <p class="instr" id="s2Instr">Kasayı say ve doğru sayıyı seç. <i>Temsili küçük kasa — hızlı simülasyon ölçeği.</i></p>
+      <div class="crate"><div class="crategrid" id="crateGrid"></div><div class="cratetag" id="crateTag"></div></div>
+      <div id="etaArea"><div class="pad" id="numPad"></div><div class="feedback" id="etaMsg"></div></div>
+      <div id="scanArea" style="display:none"><div class="scanbar" id="scanBar"></div><button class="btn line" id="btnScan" type="button" style="width:100%;margin-top:12px">▦ Barkodu Okut → ETA'ya İşle</button><div class="feedback" id="scanMsg"></div></div>
+      <p class="smallnote" id="crateProg">Kasa 1 / 4</p>
+    </div>
+  </section>
+
+  <!-- ============ STAGE 3 ============ -->
+  <section id="scr-s3" class="screen">
+    <div class="stagehead"><div class="st" id="s3Kick">GÖREV 3 / 3 • MEVCUT DURUM</div><h2 id="s3Title">Freze Kuyruğunu Erit</h2><p id="s3Sub">Freze hattın darboğazı: C/T 14,70 dk (takt 11,35 dk). Önündeki gövdeler kuyruk oluşturdu.</p></div>
+    <div class="prog"><span id="pg1c"></span><span id="pg2c"></span><span id="pg3c"></span></div>
+    <div class="taha" id="taha3"><svg viewBox="0 0 120 112" width="72" height="67"><rect x="34" y="74" width="52" height="34" rx="9" fill="#1E3A5F"/><rect x="54" y="74" width="12" height="34" fill="#2F5597"/><rect x="36" y="70" width="48" height="8" rx="3" fill="#F2C39B"/><circle cx="60" cy="44" r="25" fill="#F2C39B" stroke="#D9A066" stroke-width="1.5"/><path d="M36 42 A24 24 0 0 1 84 42 L84 36 A24 24 0 0 0 36 36 Z" fill="#FACC15"/><rect x="30" y="40" width="60" height="6" rx="3" fill="#EAB308"/><rect x="44" y="46" width="13" height="10" rx="3" fill="none" stroke="#1F2937" stroke-width="2"/><rect x="63" y="46" width="13" height="10" rx="3" fill="none" stroke="#1F2937" stroke-width="2"/><line x1="57" y1="50" x2="63" y2="50" stroke="#1F2937" stroke-width="2"/><circle cx="50.5" cy="51" r="2" fill="#1F2937"/><circle cx="69.5" cy="51" r="2" fill="#1F2937"/><line class="browL" x1="45" y1="43" x2="56" y2="43" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/><line class="browR" x1="64" y1="43" x2="75" y2="43" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/><path class="tahaMouth" d="M50 60 Q60 65 70 60" fill="none" stroke="#1F2937" stroke-width="2.4" stroke-linecap="round"/></svg><div class="bubble"><b>Taha Bey · Üretim Planlama</b><br><span class="tahaText">Frezenin önü doldu. Seri dokun, gövdeleri bitir!</span></div></div>
+    <div class="panel">
+      <p class="instr" id="s3Instr">Butona her dokunuş tezgâhı ilerletir. <b>6 gövdeyi</b> süre dolmadan bitir. Arada acil iş emri kuyruğu büyütebilir.</p>
+      <div class="bigcount" id="frezeCount">0 / 6 gövde bitti</div>
+      <div class="wip" style="margin-top:12px"><div class="wipfill" id="wipFill"></div></div>
+      <div class="smallnote" id="wipTxt">Kuyruk: %60 dolu</div>
+      <button class="btn freze" id="btnFreze" type="button" style="margin-top:14px;min-height:64px;font-size:17px">🔩 FREZE TEZGÂHINI İŞLE</button>
+      <div class="feedback" id="frezeFeed"></div>
+    </div>
+  </section>
+
+  <!-- ============ TRANSITION ============ -->
+  <section id="scr-trans" class="screen">
+    <div class="transwrap"><div class="transcard">
+      <div class="tk" id="transKick">GÖREV TAMAM</div>
+      <h3 id="transTitle">Harika!</h3>
+      <p id="transText"></p>
+      <div class="tmeta" id="transMeta"></div>
+      <button class="bigbtn" id="btnTrans" type="button">Devam Et ➜</button>
+    </div></div>
+  </section>
+
+  <!-- ============ DIAGNOSIS ============ -->
+  <section id="scr-diag" class="screen">
+    <div class="stagehead">
+      <div class="st">TUR 1 BİTTİ • TEŞHİS</div>
+      <h2>Sence darboğaz hangi istasyon?</h2>
+      <p>Darboğaz, hattın hızını belirleyen istasyondur. Yanlış teşhis edersen kaizen bütçen küçülür.</p>
+    </div>
+    <div class="panel">
+      <p class="instr">Tur 1'de senin hattında: <b id="diagStats">-</b></p>
+      <div id="diagGrid" style="display:grid;gap:8px"></div>
+      <div class="feedback" id="diagMsg"></div>
+    </div>
+    <button class="bigbtn" id="diagBtn" type="button" disabled>Kaizen Bütçesine Geç ➜</button>
+  </section>
+
+  <!-- ============ KAIZEN BUDGET ============ -->
+  <section id="scr-kaizen" class="screen">
+    <div class="stagehead">
+      <div class="st">KAIZEN BÜTÇESİ</div>
+      <h2 id="kzTitle">Bütçen 100 puan. 2-3 kart seç.</h2>
+      <p id="kzSub">İyileştirme darboğaza yapılır. Yanlış karta harcarsan Tur 2'de karşılığını görmezsin.</p>
+    </div>
+    <div class="budget"><span>Kalan: <b id="kzLeft">100</b> puan</span><span id="kzPick">0 / 3 kart</span></div>
+    <div id="kzList"></div>
+    <button class="bigbtn" id="kzBtn" type="button" disabled>Tur 2'ye Geç ➜</button>
+    <p class="smallnote">Tur 2'de aynı üç görevi, seçtiğin kaizenler devredeyken oynayacaksın.</p>
+  </section>
+
+  <!-- ============ A3 ============ -->
+  <section id="scr-a3" class="screen">
+    <div class="stagehead">
+      <div class="st">A3 PROBLEM ÇÖZME</div>
+      <h2>A3'ü sen kapat</h2>
+      <p>Üç soru: problem, kök neden, karşı önlem. Hepsi rapordaki A3 formundan.</p>
+    </div>
+    <div id="a3Body"></div>
+    <button class="bigbtn" id="a3Btn" type="button" disabled>Karnemi Göster ➜</button>
+  </section>
+
+  <!-- ============ REPORT ============ -->
+  <section id="scr-report" class="screen">
+    <div class="hero">
+      <div class="kick">Karşılaştırma Karnesi</div>
+      <h2 style="font-size:21px">Skor yok, podyum yok —<br>iki turun farkını gör.</h2>
+      <p>Aynı işleri iki kez yaptın; birinde düzen yoktu, birinde senin seçtiğin düzen vardı.</p>
+      <div id="timeDiffSummary">Süre farkı hesaplanıyor…</div>
+    </div>
+    <div class="card">
+      <table class="cmp">
+        <tr><th>Ölçüt</th><th>TUR 1<br>MEVCUT</th><th>TUR 2<br>GELECEK</th></tr>
+        <tr><td>Darboğaz teşhisi</td><td id="rDiag1">-</td><td id="rDiag2">-</td></tr>
+        <tr><td>Kaizen bütçesi</td><td id="rBud1">-</td><td id="rBud2">-</td></tr>
+        <tr><td>ETA sayım hatası</td><td id="rEta1">0</td><td id="rEta2">0</td></tr>
+        <tr><td>Test havuzu kaçak iadesi</td><td id="rLeak1">0</td><td id="rLeak2">0</td></tr>
+        <tr><td>Doğru karar (döküm)</td><td id="rDogru1">0</td><td id="rDogru2">0</td></tr>
+        <tr><td>Freze ile bitirilen gövde</td><td id="rFreze1">0</td><td id="rFreze2">0</td></tr>
+        <tr><td>Freze görev süresi</td><td id="rFrezeSure1">-</td><td id="rFrezeSure2">-</td></tr>
+        <tr><td>Toplam görev süresi</td><td id="rTotal1">-</td><td id="rTotal2">-</td></tr>
+      </table>
+      <div class="realbox" id="bridgeBox"></div>
+      <div class="a3stamp" id="a3Stamp">A3: 0 / 3</div>
+      <div class="realbox" style="background:#0F2A47"><b>Ölçülen mevcut durum:</b> Teslim süresi 1.508,41 dk (25,14 saat) | VA 44,64 dk | Katma değer oranı %2,96<br><b>Tasarım hedefi (pilotla doğrulanacak):</b> Freze C/T 11,35 dk olursa aktif akış 41,29 dk, toplam teslim 1.481,29 dk. Soğuma (1.440 dk) iki durumda da sabit.</div>
+      <div class="taha happy" style="margin-top:12px"><div class="bubble"><b>Taha Bey · Kapanış</b><br>Gördüğün gibi sorun insanlarda değil; sayım düzeninde, darboğazda ve kontroldeydi. Doğru yere yatırım yapınca akış düzeldi.</div></div>
+      <button class="bigbtn" id="btnAgain" type="button">↺ Tekrar Oyna</button>
+      <button class="ghostbtn" id="btnQR3" type="button">▦ Sunum QR Kodunu Göster</button>
+      <p class="smallnote">Pareto ilk 5 hata = %60,6 (1.050 / 1.734) • VSM: VA 44,64 dk, teslim 1.508,41 dk • Takt 11,35 dk/adet</p>
+    </div>
+  </section>
+</div>
+
+<div id="toast"></div>
+<div id="qrOverlay"><div class="qrcard"><h3>▦ Sınıf Oyununa Katıl</h3><p>Telefonunun kamerasıyla QR kodu okut, oyuna hemen başla!</p><div id="qrcode"></div><div id="qrUrl"></div><button class="ghostbtn" id="btnQRClose" type="button">Kapat</button></div></div>
+
+<script>
+"use strict";
+/* ================= TEMEL ================= */
+function $(id){return document.getElementById(id);}
+var FAST=/[?&]fast=1/.test(location.search);
+function dly(ms){return FAST?8:ms;}
+function show(id){
+  stopSpeak();
+  if(S.lineId){clearInterval(S.lineId);S.lineId=null;}
+  document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('active');});
+  $(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+var S={round:1,parts:[],pi:0,crates:0,crateIdx:0,crateN:0,taps:0,target:6,
+  wip:60,wipId:null,surgeId:null,partTO:null,crateTO:null,
+  stageStart:0,stageLeft:0,stageTotal:0,stageDone:false,
+  briefFn:null,nextFn:null,lineNext:null,lineId:null,
+  diagOk:null,budget:100,spent:0,picks:[],scanReady:false,
+  ev1:false,ev2:false,a3Idx:0,a3Score:0};
+var R1=null,R2=null;
+function fresh(){return{dogru:0,partsTotal:0,gecikme:0,saglam:0,iskartaD:0,iskartaY:0,kacake:0,etaD:0,etaH:0,freze:0,sure1:null,sure2:null,sure3:null};}
+R1=fresh(); R2=fresh();
+var FX={baskul:false,smed:false,poka:false,operator:false,fan:false,forklift:false};
+var DEFECTS=["SALGILI","GAZ BOŞLUĞU","DELİK","SERT","ÇATLAK"];
+var STN=[
+  {n:"Kum Kalıplama & Döküm",s:"Döküm",ct:9.35},
+  {n:"Gövde Tornalama (CNC)",s:"Torna",ct:7.35},
+  {n:"Gövde Frezeleme ve Delme",s:"Freze",ct:14.70},
+  {n:"Pompa ve Motor Montaj",s:"Montaj",ct:6.47},
+  {n:"Son Kalite Kontrol (Test)",s:"Test",ct:6.76}
+];
+var TAKT=11.35;
+function cur(){return S.round===1?R1:R2;}
+function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+function fmt(x){return String(Math.round(x*10)/10).replace('.',',');}
+function fmt2(x){return x.toFixed(2).replace('.',',');}
+function toast(msg){
+  var t=$('toast'); if(!t)return;
+  t.textContent=msg; t.classList.add('show');
+  clearTimeout(t._id); t._id=setTimeout(function(){t.classList.remove('show');},3200);
+}
+function pumpSVG(bad){
+  var crack=bad?'<path d="M18 8 L26 18 L21 26 L30 34" stroke="#B91C1C" stroke-width="2.6" fill="none" stroke-linecap="round"/>':'';
+  return '<svg viewBox="0 0 64 48" width="96" height="72"><circle cx="26" cy="24" r="17" fill="#94A3B8" stroke="#334155" stroke-width="2"/><circle cx="26" cy="24" r="7" fill="#E2E8F0" stroke="#334155" stroke-width="2"/><rect x="38" y="10" width="16" height="10" rx="2" fill="#94A3B8" stroke="#334155" stroke-width="2"/><rect x="40" y="20" width="20" height="8" rx="2" fill="#CBD5E1" stroke="#334155" stroke-width="1.6"/>'+crack+'</svg>';
+}
+function miniSVG(){return '<svg viewBox="0 0 64 48" width="46" height="35"><circle cx="26" cy="24" r="16" fill="#CBD5E1" stroke="#64748B" stroke-width="2"/><circle cx="26" cy="24" r="6" fill="#F1F5F9"/><rect x="38" y="11" width="15" height="9" rx="2" fill="#CBD5E1" stroke="#64748B" stroke-width="1.6"/></svg>';}
+/* ===== Taha Bey sesli okuma (Web Speech API) ===== */
+var VOICE_ON=true, _voice=null, _lastSpeak={t:'',at:0};
+function pickVoice(){
+  if(!('speechSynthesis' in window))return null;
+  var vs=window.speechSynthesis.getVoices()||[];
+  var tr=vs.filter(function(v){return /^tr([-_]|$)/i.test(v.lang);});
+  if(!tr.length)return null;
+  var male=tr.filter(function(v){return /(tolga|male|erkek|yelda)/i.test(v.name)&&!/yelda/i.test(v.name);});
+  return (male[0]||tr[0]);
+}
+if('speechSynthesis' in window){
+  window.speechSynthesis.onvoiceschanged=function(){_voice=pickVoice();};
+}
+function speakTaha(text){
+  if(!VOICE_ON||!('speechSynthesis' in window)||!text)return;
+  var now=Date.now();
+  if(text===_lastSpeak.t&&now-_lastSpeak.at<7000)return; /* aynı mesaj tekrarını engelle */
+  _lastSpeak={t:text,at:now};
+  try{
+    window.speechSynthesis.cancel();
+    var u=new SpeechSynthesisUtterance(text.replace(/<[^>]+>/g,''));
+    u.lang='tr-TR';
+    if(!_voice)_voice=pickVoice();
+    if(_voice)u.voice=_voice;
+    u.rate=1.08; u.pitch=0.9; u.volume=1;
+    window.speechSynthesis.speak(u);
+  }catch(e){}
+}
+function stopSpeak(){try{if('speechSynthesis' in window)window.speechSynthesis.cancel();}catch(e){}}
+function setTaha(boxId,state,text){
+  var box=$(boxId); if(!box)return;
+  box.classList.remove('angry','happy');
+  var mouth=box.querySelector('.tahaMouth'),bl=box.querySelector('.browL'),br=box.querySelector('.browR');
+  if(state==='angry'){box.classList.add('angry');mouth.setAttribute('d','M50 63 Q60 55 70 63');bl.setAttribute('y1','41');bl.setAttribute('y2','45');br.setAttribute('y1','45');br.setAttribute('y2','41');}
+  else if(state==='happy'){box.classList.add('happy');mouth.setAttribute('d','M48 58 Q60 68 72 58');bl.setAttribute('y1','43');bl.setAttribute('y2','43');br.setAttribute('y1','43');br.setAttribute('y2','43');}
+  else{mouth.setAttribute('d','M50 60 Q60 65 70 60');bl.setAttribute('y1','43');bl.setAttribute('y2','43');br.setAttribute('y1','43');br.setAttribute('y2','43');}
+  var t=box.querySelector('.tahaText'); if(t)t.textContent=text;
+  if(state==='angry'||state==='happy')speakTaha(text);
+}
+function setProg(stage){
+  var ids=[['pg1a','pg2a','pg3a'],['pg1b','pg2b','pg3b'],['pg1c','pg2c','pg3c']][stage];
+  ids.forEach(function(id,i){var e=$(id); if(e)e.className=i<stage?'done':(i===stage?'on':'');});
+}
+function transition(kick,title,text,btn,nextFn,meta){
+  $('transKick').textContent=kick; $('transTitle').textContent=title; $('transText').textContent=text; $('btnTrans').textContent=btn;
+  var m=$('transMeta');
+  if(m){m.innerHTML=(meta||[]).map(function(x){return '<span>'+x[0]+'<b>'+x[1]+'</b></span>';}).join('');}
+  S.nextFn=nextFn; show('scr-trans');
+}
+/* ================= SÜRE ================= */
+function updStageTimer(){
+  var f=$('tmFill'),n=$('tmNum'); if(!f)return;
+  var pct=Math.max(0,S.stageLeft/S.stageTotal*100);
+  f.style.width=pct+'%';
+  f.style.background=pct<25?'#DC2626':(pct<50?'#D97706':'#15803D');
+  n.textContent=Math.ceil(Math.max(0,S.stageLeft))+' sn';
+}
+function startStageTimer(sec,onTimeout){
+  clearInterval(S.stageId); clearInterval(S.wipId); clearInterval(S.surgeId);
+  clearTimeout(S.partTO); clearTimeout(S.crateTO);
+  S.stageStart=Date.now(); S.stageLeft=sec; S.stageTotal=sec; S.stageDone=false;
+  $('gtimerBox').style.display='flex'; updStageTimer();
+  S.stageId=setInterval(function(){
+    S.stageLeft-=0.1; updStageTimer();
+    if(S.stageLeft<=0){clearInterval(S.stageId); if(onTimeout)onTimeout();}
+  },100);
+}
+function stopStageTimer(key){
+  clearInterval(S.stageId); clearInterval(S.surgeId);
+  clearTimeout(S.partTO); clearTimeout(S.crateTO);
+  S.stageDone=true;
+  if(key){cur()[key]=Math.round((Date.now()-S.stageStart)/10)/10;}
+  var gb=$('gtimerBox'); if(gb)gb.style.display='none';
+}
+/* ================= CANLI HAT ================= */
+function lineSetup(fut){
+  S.round=fut?2:1;
+  document.body.classList.toggle('future',fut);
+  var strip=$('lineStrip'), bars=$('lineBars'), names=$('lineNames');
+  strip.innerHTML=''; names.innerHTML='';
+  STN.forEach(function(st,i){
+    if(i>0)strip.innerHTML+='<div class="arrow">→</div>';
+    var hot=st.ct>TAKT?' hot':'';
+    strip.innerHTML+='<div class="stn'+hot+'"><b>'+st.n+'</b><i>C/T '+fmt2(st.ct)+'</i></div>';
+    var h=Math.round(st.ct/17.2*100);
+    bars.innerHTML+='<div class="bar'+(st.ct>TAKT?' hot':'')+'" style="height:'+h+'%"><span>'+fmt2(st.ct)+'</span></div>';
+    names.innerHTML+='<span>'+st.s+'</span>';
+  });
+  S.lineQ=fut?(FX.smed?2:6):6;
+  S.lineT=0;
+  drawQueue(false);
+  updLineCounters(fut);
+  $('lineKick').textContent=fut?'DEĞER AKIŞI • GELECEK DURUM (TASARIM)':'DEĞER AKIŞI • MEVCUT DURUM';
+  $('lineTitle').textContent=fut?'Tur 2: kuyruk ne oldu?':'Hattı izle: kuyruk nerede birikiyor?';
+  $('lineSub').textContent=fut?(FX.smed?'Freze çevrimi takta çekildi (hedef). Kuyruk büyümüyor; soğuma sabit kaldığı için teslim süresi yine 24 saat mertebesinde.':'Freze çevrimi hâlâ taktın üzerinde. Kuyruk büyümeye devam ediyor: SMED seçmediğin için darboğaz yerinde.'):'Beş istasyon tek hat. Freze çevrimi taktın üzerinde olduğu için kuyruk orada büyüyor.';
+  $('lineBtn').disabled=false;
+  $('lineBtn').textContent='▶ Hattı 20 adım izle';
+  $('lineNote').textContent=fut?'Temsili ölçek: 1 adım ≈ 1 takt (11,35 dk). 24 saat soğuma (1.440 dk) sabit tutuldu.':'Temsili ölçek: 1 adım ≈ 1 takt (11,35 dk). 24 saat soğuma (1.440 dk) her iki durumda da sabit.';
+  show('scr-line');
+}
+function drawQueue(animate){
+  var box=$('qdots'); if(!box)return;
+  var q=Math.round(S.lineQ);
+  var html='', shown=Math.min(q,12);
+  for(var i=0;i<shown;i++)html+='<span class="qdot'+(animate&&i===shown-1?' new':'')+'"></span>';
+  if(q>12)html+='<span class="qmore">+'+(q-12)+'</span>';
+  box.innerHTML=html;
+}
+function updLineCounters(fut){
+  var q=Math.round(S.lineQ);
+  $('lineQ').textContent=q+' adet';
+  $('lineWait').textContent='Biriken bekleme: '+Math.round(q*14.7)+' dk (kuyruk × 14,70 dk)';
+  $('lineTime').textContent='Temsili süre: '+Math.round(S.lineT)+' dk';
+}
+function runLine(){
+  var fut=S.round===2;
+  var rate=(fut&&FX.smed)?1.0:(TAKT/14.70);
+  var steps=0;
+  $('lineBtn').disabled=true;
+  $('lineBtn').textContent='⏳ Hat çalışıyor…';
+  clearInterval(S.lineId);
+  S.lineId=setInterval(function(){
+    steps++;
+    S.lineQ=Math.max(0,S.lineQ+1-rate);
+    S.lineT+=TAKT;
+    drawQueue(true); updLineCounters(fut);
+    if(steps>=20){
+      clearInterval(S.lineId); S.lineId=null;
+      $('lineBtn').disabled=false;
+      $('lineBtn').textContent='➜ Devam Et';
+      $('lineBtn').onclick=function(){var f=S.lineNext; if(f)f();};
+      if(fut&&FX.smed){toast('Kuyruk sabit kaldı: freze takta çekildi (tasarım hedefi).');}
+      else if(fut){toast('Kuyruk yine büyüdü: darboğaz çözülmedi.');}
+      else{toast('20 adımda kuyruk '+Math.round(S.lineQ)+' adede çıktı.');}
+    }
+  },480);
+}
+/* ================= STAGE 1 ================= */
+function buildParts(){
+  var arr=[],fut=S.round===2;
+  if(!fut){
+    DEFECTS.forEach(function(d){arr.push({bad:true,name:d});});
+    for(var i=0;i<7;i++)arr.push({bad:false,name:''});
+  }else if(FX.poka){
+    arr.push({bad:true,name:'DELİK'});
+    for(var j=0;j<7;j++)arr.push({bad:false,name:''});
+  }else{
+    arr.push({bad:true,name:'SALGILI'},{bad:true,name:'GAZ BOŞLUĞU'},{bad:true,name:'DELİK'});
+    for(var k=0;k<7;k++)arr.push({bad:false,name:''});
+  }
+  S.parts=shuffle(arr); S.pi=0; cur().partsTotal=S.parts.length;
+}
+function showPart(){
+  var p=S.parts[S.pi]; if(!p)return;
+  $('partIcon').innerHTML=pumpSVG(p.bad);
+  $('partName').textContent='Döküm Gövde (SLG200)';
+  var tag=$('partTag');
+  if(p.bad){tag.textContent='⚠ KUSUR: '+p.name;tag.className='bad';}
+  else{tag.textContent='KUSUR GÖRÜLMEDİ';tag.className='good';}
+  $('partProg').textContent='Parça '+(S.pi+1)+' / '+S.parts.length;
+  $('partFeed').textContent=''; $('partFeed').className='feedback';
+  $('btnScrap').disabled=false; $('btnLine').disabled=false;
+  clearTimeout(S.partTO);
+  var fut=S.round===2;
+  S.partTO=setTimeout(expirePart, fut?(FX.poka?2800:2500):2200);
+}
+function expirePart(){
+  if(S.stageDone||!S.parts[S.pi])return;
+  var r=cur(),p=S.parts[S.pi]; r.gecikme++;
+  var feed=$('partFeed');
+  if(p.bad){r.kacake++;feed.textContent='⏱ Süre doldu! Parça hatta karıştı ve kaçak verdi.';feed.className='feedback err';setTaha('taha1','angry','Süre doldu, kusurlu parça hatta karıştı! Kararsız kalmak da kayıptır.');}
+  else{feed.textContent='⏱ Süre doldu, parça hatta kendi gitti. Karar vermen gerekiyordu.';feed.className='feedback err';setTaha('taha1','angry','Bekledin, parça kendi gitti. Hızlı karar ver!');}
+  $('btnScrap').disabled=true; $('btnLine').disabled=true;
+  setTimeout(advancePart,dly(800));
+}
+function advancePart(){
+  S.pi++;
+  if(S.round===1&&S.pi===4&&!S.ev1){
+    S.ev1=true;
+    S.parts.push({bad:true,name:'SALGILI'},{bad:true,name:'ÇATLAK'});
+    cur().partsTotal=S.parts.length;
+    toast('⚠ Hatalı döküm partisi: 2 kusurlu parça daha geldi!');
+  }
+  if(S.pi>=S.parts.length)endStage1(false); else showPart();
+}
+function endStage1(timeout){
+  if(S.stageDone)return;
+  stopStageTimer('sure1');
+  var r=cur(), pct=r.partsTotal?Math.round(r.dogru/r.partsTotal*100):0, txt;
+  if(timeout){txt='Süre doldu! '+r.partsTotal+' parçanın '+(S.pi)+' tanesini inceleyebildin, doğru karar '+r.dogru+' (%'+pct+'). Gerçekte hataların %84,1\'i dökümde kayda geçiyor; hız ve doğruluk birlikte önemli.';}
+  else if(S.round===1){txt='Doğru karar: '+r.dogru+' / '+r.partsTotal+' (%'+pct+'), kaçak iade: '+r.kacake+'. Kusurlu döküm tekrar eritiliyor: kayıp iş gücü, enerji ve zaman.';}
+  else{txt='Doğru karar: '+r.dogru+' / '+r.partsTotal+'. '+(FX.poka?'Poka-Yoke devrede: kusur kaynağında yakalanıyor, karar süren rahat.':'Poka-Yoke seçmediğin için kusurlu parça gelmeye devam etti.');}
+  transition(timeout?'SÜRE DOLDU':'GÖREV 1 TAMAM', timeout?'Görev 1 yarım kaldı!':'Döküm ayıklama bitti.', txt, '2. Görev Açıklamasına Geç ➜', function(){briefingFor(S.round,2);}, [['Görev süresi',(r.sure1!=null?r.sure1+' sn':'-')],['Doğru karar',r.dogru+' / '+r.partsTotal],['Kaçak iade',String(r.kacake)]]);
+}
+function startStage1(){
+  S.stageDone=false;
+  var fut=S.round===2;
+  document.body.classList.toggle('future',fut);
+  $('s1Kick').textContent=fut?'GÖREV 1 / 3 • GELECEK DURUM':'GÖREV 1 / 3 • MEVCUT DURUM';
+  $('s1Title').textContent=fut?'Kusurlu Döküm Ayıklama (Azaldı)':'Kusurlu Döküm Ayıklama';
+  $('s1Sub').textContent=fut?(FX.poka?'Poka-Yoke kontrolü devrede: kusurlu parça nadiren geliyor.':'Poka-Yoke yok: kusurlu partiler gelmeye devam ediyor.'):'Dökümden gelen gövdeleri tek tek incele. Parça başına süren kısa; bekleme! (Pareto: ilk 5 hata %60,6)';
+  $('s1Instr').innerHTML='Kırmızı etiket = kusur var → <b>Iskartaya Ayır</b>. Yeşil etiket = kusur yok → <b>Hatta Gönder</b>.'+(fut?'':' <b>Karar gecikirse parça hatta karışır!</b>');
+  setTaha('taha1','neutral',fut?'Kontrol devrede, sakin ol. Yine de etikete bak!':'Etiketi hızlı oku. Beklersen kusurlu parça hatta karışır!');
+  buildParts(); show('scr-s1'); setProg(0);
+  startStageTimer(fut?(FX.poka?26:30):34,function(){endStage1(true);});
+  showPart();
+}
+function decide(scrap){
+  if(S.stageDone||!S.parts[S.pi])return;
+  clearTimeout(S.partTO);
+  var p=S.parts[S.pi],r=cur(),feed=$('partFeed');
+  $('btnScrap').disabled=true; $('btnLine').disabled=true;
+  if(p.bad&&!scrap){r.kacake++;feed.textContent='✗ Kaçak! '+p.name+' testi geçemedi, geri döndü.';feed.className='feedback err';setTaha('taha1','angry','Bu kusurlu parça hatta gitti, test havuzunda kaçak verdi!');}
+  else if(!p.bad&&scrap){r.iskartaY++;feed.textContent='✗ Sağlam parçayı attın. Etikete tekrar bak.';feed.className='feedback err';setTaha('taha1','angry','Sağlam parçayı ıskartaya attın! Yeşil etiket hatta gider.');}
+  else if(p.bad&&scrap){r.iskartaD++;r.dogru++;feed.textContent='✓ Doğru: kusurlu parça hatta girmedi.';feed.className='feedback ok';setTaha('taha1','happy','İşte böyle, kusur kaynağında yakalandı.');}
+  else{r.saglam++;r.dogru++;feed.textContent='✓ Doğru: sağlam parça hatta ilerliyor.';feed.className='feedback ok';setTaha('taha1','happy','Sağlam parça hatta, akış sürüyor.');}
+  setTimeout(advancePart,dly(700));
+}
+/* ================= STAGE 2 ================= */
+function startStage2(){
+  S.stageDone=false;
+  var fut=S.round===2, barkod=fut&&FX.baskul;
+  $('s2Kick').textContent=fut?'GÖREV 2 / 3 • GELECEK DURUM':'GÖREV 2 / 3 • MEVCUT DURUM';
+  $('s2Title').textContent=barkod?'Barkodlu Kasa → ETA ERP':'Kasa Sayımı → ETA ERP';
+  $('s2Sub').textContent=barkod?'Sayıcı baskül kasayı tarttı, etiketi bastı. Sen sadece barkodu okutacaksın.':'Taşlamadan çıkan parçalar kasaya doldu; sen sayıp ETA\'ya gireceksin. (A3 problemi)';
+  $('s2Instr').innerHTML=barkod?'Barkod hazır olunca butona bas; adet otomatik ETA\'ya işlenir. Elle sayım yok.':'Kasayı say ve doğru sayıyı seç. Kasa başına <b>4–5 sn</b> var; gecikmek de hata sayılır. <i>Kasa başına 8–16 parça — hızlı simülasyon ölçeği.</i>';
+  setTaha('taha2','neutral',barkod?'Barkodu okut, stok eşleşsin.':'Kasayı dikkatli ve hızlı say. Yanlış adet ETA stoğunu bozar!');
+  S.crates=4; S.crateIdx=0; S.ev2=false;
+  $('etaArea').style.display=barkod?'none':'block';
+  $('scanArea').style.display=barkod?'block':'none';
+  show('scr-s2'); setProg(1);
+  startStageTimer(barkod?20:28,function(){endStage2(true);});
+  newCrate();
+}
+function newCrate(){
+  if(S.stageDone)return;
+  var barkod=S.round===2&&FX.baskul;
+  S.crateN=8+Math.floor(Math.random()*9);
+  S.crateMs=Math.round((3.2+0.12*S.crateN)*1000);
+  var g=$('crateGrid'); g.innerHTML='';
+  var i;
+  if(!barkod){for(i=0;i<S.crateN;i++)g.innerHTML+=miniSVG(); $('crateTag').textContent='Kasada kaç parça var? Say ve seç!';}
+  else{for(i=0;i<3;i++)g.innerHTML+=miniSVG(); $('crateTag').textContent='Barkod okunuyor…';}
+  $('crateProg').textContent='Kasa '+(S.crateIdx+1)+' / '+S.crates+' • bu kasa için '+String(S.crateMs/1000).replace('.',',')+' sn';
+  document.querySelectorAll('#numPad button').forEach(function(b){b.className='';b.disabled=false;});
+  var m=$('etaMsg'); if(m){m.textContent='';m.className='feedback';}
+  clearTimeout(S.crateTO);
+  if(!barkod){S.crateTO=setTimeout(crateTimeout,S.crateMs);}
+  else{
+    S.scanReady=false;$('scanBar').classList.remove('on');$('scanMsg').textContent='';$('scanMsg').className='feedback';
+    $('btnScan').disabled=true;$('btnScan').textContent='▦ Barkod okunuyor… (bekle)';
+    setTimeout(function(){
+      if(S.round!==2||S.stageDone)return;
+      S.scanReady=true;$('scanBar').classList.add('on');
+      $('crateTag').textContent='Barkod okundu: '+S.crateN+' adet ✓';
+      $('btnScan').disabled=false;$('btnScan').textContent='▦ Barkodu Okut → ETA\'ya İşle';
+    },dly(650));
+  }
+}
+function crateTimeout(){
+  if(S.stageDone||(S.round===2&&FX.baskul))return;
+  var r=cur(); r.etaH++;
+  var m=$('etaMsg'); m.textContent='⏱ Süre doldu! Kasa sayılamadı, doğru sayı '+S.crateN+' idi.'; m.className='feedback err';
+  setTaha('taha2','angry','Süre doldu, kasa sayılmadı! Bu da ETA sapması demek.');
+  document.querySelectorAll('#numPad button').forEach(function(b){b.disabled=true;if(parseInt(b.textContent,10)===S.crateN)b.classList.add('right');});
+  setTimeout(nextCrate,dly(1100));
+}
+function guessEta(val,btn){
+  if(S.stageDone||(S.round===2&&FX.baskul))return;
+  var r=cur();
+  if(val===S.crateN){
+    clearTimeout(S.crateTO);
+    r.etaD++; btn.classList.add('right');
+    var m=$('etaMsg'); m.textContent='✓ Doğru! ETA\'ya '+val+' adet işlendi.'; m.className='feedback ok';
+    setTaha('taha2','happy','Sayım doğru, ETA stoğu sahayla eşleşti.');
+    document.querySelectorAll('#numPad button').forEach(function(b){b.disabled=true;});
+    setTimeout(nextCrate,dly(750));
+  }else{
+    r.etaH++; btn.classList.add('wrong');
+    var m2=$('etaMsg'); m2.textContent='✗ Yanlış! ETA sapması oluştu. Kasa hâlâ bekliyor, süren işliyor!'; m2.className='feedback err';
+    setTaha('taha2','angry','Yanlış sayı girdin, stok şaştı! Tekrar say, süre işliyor.');
+    btn.disabled=true;
+  }
+}
+function scanCrate(){
+  if(!S.scanReady||S.stageDone)return;
+  var r=cur(); r.etaD++;
+  $('scanMsg').textContent='✓ '+S.crateN+' adet barkodla ETA\'ya işlendi. Sayım hatası yok.'; $('scanMsg').className='feedback ok';
+  setTaha('taha2','happy','Barkodlu kayıt tamam, elle saymak zorunda kalmadın.');
+  S.scanReady=false; $('btnScan').disabled=true;
+  setTimeout(nextCrate,dly(700));
+}
+function nextCrate(){
+  clearTimeout(S.crateTO);
+  S.crateIdx++;
+  if(S.round===1&&S.crateIdx===2&&!S.ev2){
+    S.ev2=true; S.crates++;
+    toast('⚠ Acil sevkiyat: 5. kasa hatta eklendi!');
+  }
+  if(S.crateIdx>=S.crates)endStage2(false); else newCrate();
+}
+function endStage2(timeout){
+  if(S.stageDone)return;
+  stopStageTimer('sure2');
+  var r=cur(),txt;
+  if(timeout){txt='Süre doldu! '+S.crates+' kasanın '+r.etaD+' tanesini işleyebildin, hata: '+r.etaH+'. Sayım hatası ETA stoğunu bozup düzeltmesi zor sapmalara yol açıyor; A3\'ün çözdüğü problem buydu.';}
+  else if(S.round===1){txt='Kasaları işledin; hata sayın: '+r.etaH+'. Gerçekte sayım hatası ETA stoğunu bozup zor düzeltilen sapmalara yol açıyor; A3 tam bunu çözüyor.';}
+  else{txt=(FX.baskul?'Kasalar barkodla, hata olmadan işlendi. Elle sayım kalktı, süre de kısaldı.':'Baskül seçmediğin için elle sayım sürdü: hata: '+r.etaH+' ve süre uzadı.');}
+  transition(timeout?'SÜRE DOLDU':'GÖREV 2 TAMAM', timeout?'Kasa görevi yarım kaldı!':'Kasa sayımı bitti.', txt, '3. Görev Açıklamasına Geç ➜', function(){briefingFor(S.round,3);}, [['Görev süresi',(r.sure2!=null?r.sure2+' sn':'-')],['İşlenen kasa',r.etaD+' / '+S.crates],['Sayım hatası',String(r.etaH)]]);
+}
+/* ================= STAGE 3 ================= */
+function startStage3(){
+  S.stageDone=false;
+  var fut=S.round===2;
+  $('s3Kick').textContent=fut?'GÖREV 3 / 3 • GELECEK DURUM':'GÖREV 3 / 3 • MEVCUT DURUM';
+  $('s3Title').textContent=fut?(FX.smed?'Freze Kuyruğu (Dengeli)':'Freze Kuyruğu (Hâlâ Darboğaz)') :'Freze Kuyruğunu Erit';
+  $('s3Sub').textContent=fut?(FX.smed?'Hedef çevrim 11,35 dk (takt). Kuyruk düşük; 6 gövdeyi sakin bitir.':'SMED seçilmedi: çevrim hâlâ 14,70 dk, kuyruk büyüyor.'):'Freze hattın darboğazı: C/T 14,70 dk (takt 11,35 dk). Önünde gövdeler kuyruk oluşturdu; acil işler kuyruğu büyütecek!';
+  var need=fut?(FX.smed?2:3):4;
+  $('s3Instr').innerHTML='Butona dokun; her <b>'+need+' dokunuş</b> bir gövde bitirir. <b>6 gövdeyi süre dolmadan bitir!</b>'+(fut&&FX.smed?'':' Arada acil iş emri kuyruğu büyütebilir.');
+  setTaha('taha3','neutral',fut?(FX.smed?'Kuyruk kontrol altında. Dokun ve bitir!':'Darboğaz yerinde; yine de elinden geleni yap.'):'Frezenin önü doldu. Seri dokun, gövdeleri bitir! Acil işlere hazır ol.');
+  S.taps=0; S.wip=fut?(FX.smed?30:50):60; S.target=6; S.need=need;
+  cur().freze=0;
+  $('frezeCount').textContent='0 / 6 gövde bitti';
+  $('frezeFeed').textContent=''; $('frezeFeed').className='feedback';
+  renderWip();
+  show('scr-s3'); setProg(2);
+  startStageTimer(fut?(FX.smed?20:26):28,function(){endStage3(true);});
+  clearInterval(S.wipId);
+  S.wipId=setInterval(function(){
+    if(S.stageDone)return;
+    S.wip=Math.min(100,S.wip+((fut&&FX.smed)?0.12:0.85));
+    if(!(fut&&FX.smed)&&S.wip>88)setTaha('taha3','angry','Kuyruk kritik! Freze hattı kilitleyecek, seri dokun!');
+    renderWip();
+  },300);
+  if(!(fut&&FX.smed)){
+    S.surgeId=setInterval(function(){
+      if(S.stageDone)return;
+      S.wip=Math.min(100,S.wip+14); renderWip();
+      toast('⚠ Acil iş emri: freze kuyruğu büyüdü!');
+      setTaha('taha3','angry','Acil iş emri geldi! Kuyruk birden büyüdü, toparla!');
+    },5200);
+  }
+}
+function renderWip(){
+  var f=$('wipFill'); if(!f)return;
+  f.style.width=Math.max(0,Math.min(100,S.wip))+'%';
+  f.style.background=S.wip>80?'#B91C1C':(S.wip>55?'#D97706':'#15803D');
+  $('wipTxt').textContent='Kuyruk: %'+Math.round(S.wip)+' dolu';
+}
+function endStage3(timeout){
+  if(S.stageDone)return;
+  stopStageTimer('sure3');
+  clearInterval(S.wipId);
+  var r=cur();
+  if(S.round===1){
+    var txt=timeout?('Süre doldu! 6 gövdenin '+r.freze+' tanesini bitirebildin; kuyruk hâlâ doluydu. İşte darboğazın bedeli.'):('6 gövdeyi bitirdin ama kuyruk ve acil iş baskısıyla. Şimdi hattın neresinde tıkandığını teşhis edelim.');
+    transition(timeout?'SÜRE DOLDU':'GÖREV 3 TAMAM', timeout?'Freze görevi yarım kaldı!':'Freze kuyruğu eridi!', txt, 'Teşhis Ekranına Geç ➜', function(){diagSetup();}, [['Görev süresi',(r.sure3!=null?r.sure3+' sn':'-')],['Bitirilen gövde',r.freze+' / 6'],['Kuyruk',Math.round(S.wip)+'%']]);
+  }else{
+    var txt2=timeout?('Süre doldu; '+r.freze+'/6 gövde bitirebildin. Karnede hangi kaizenin işe yaradığını göreceksin.'):('6 gövde bitti. Şimdi A3\'ü kapat ve karneni gör.');
+    transition(timeout?'SÜRE DOLDU':'OYUN TAMAM', timeout?'İki tur da bitti!':'Tur 2 tamamlandı!', txt2, 'A3\'e Geç ➜', function(){a3Setup();}, [['Görev süresi',(r.sure3!=null?r.sure3+' sn':'-')],['Bitirilen gövde',r.freze+' / 6'],['Kuyruk',Math.round(S.wip)+'%']]);
+  }
+}
+function tapFreze(){
+  if(S.stageDone)return;
+  var r=cur();
+  S.taps++;
+  S.wip=Math.max(4,S.wip-7);
+  if(S.taps%S.need===0){
+    r.freze++;
+    $('frezeCount').textContent=r.freze+' / '+S.target+' gövde bitti';
+    var fd=$('frezeFeed'); fd.textContent='✓ Bir gövde daha bitti ('+r.freze+'/'+S.target+')'; fd.className='feedback ok';
+    if(S.round===2&&FX.smed)setTaha('taha3','happy','Gövde bitti, kuyruk akıyor. İşte dengeli hat!');
+  }
+  var b=$('btnFreze'),old=b.textContent; b.textContent='⚙ İşleniyor…'; setTimeout(function(){b.textContent=old;},140);
+  renderWip();
+  if(r.freze>=S.target)endStage3(false);
+}
+/* ================= TEŞHİS ================= */
+function diagSetup(){
+  var r=R1;
+  $('diagStats').textContent=r.dogru+'/'+r.partsTotal+' doğru karar, '+r.kacake+' kaçak, frezede '+r.freze+'/6 gövde';
+  var grid=$('diagGrid'); grid.innerHTML='';
+  STN.forEach(function(st,i){
+    var b=document.createElement('button');
+    b.type='button'; b.className='stnbtn';
+    b.innerHTML='<span class="no">'+(i+1)+'</span><span>'+st.n+'</span><span class="ct">C/T '+fmt2(st.ct)+' dk</span>';
+    b.onclick=function(){diagPick(b,i);};
+    grid.appendChild(b);
+  });
+  $('diagMsg').textContent=''; $('diagMsg').className='feedback';
+  $('diagBtn').disabled=true;
+  show('scr-diag');
+}
+function diagPick(btn,idx){
+  if(S.diagOk!==null)return;
+  var grid=$('diagGrid').children;
+  if(idx===2){
+    S.diagOk=true; S.budget=100;
+    btn.className='stnbtn ok';
+    $('diagMsg').textContent='✓ Doğru! C/T 14,70 dk ile taktı (11,35 dk) aşan tek istasyon freze. Bütçen 100 puan.';
+    $('diagMsg').className='feedback ok';
+  }else{
+    S.diagOk=false; S.budget=70;
+    btn.className='stnbtn no2';
+    grid[2].className='stnbtn ok';
+    $('diagMsg').textContent='✗ Darboğaz freze: C/T 14,70 dk > takt 11,35 dk. Yanlış teşhis bütçeni 70 puana düşürdü.';
+    $('diagMsg').className='feedback err';
+  }
+  $('diagBtn').disabled=false;
+}
+/* ================= KAIZEN ================= */
+var KZ=[
+  {id:'baskul',cost:25,icon:'⚖',title:'Dijital Sayıcı Baskül + Standart Etiket',desc:'Taşlama çıkışında tek baskül, kasaya standart etiket. Adet tartımla bulunur, ETA\'ya gecikmesiz işlenir.'},
+  {id:'smed',cost:35,icon:'🔧',title:'Freze Fikstür/SMED + FIFO Disiplini',desc:'Bağlama/hazırlık iyileşir, çevrim takta çekilir (hedef 11,35 dk). Sıra FIFO ile akar. Pilot ölçümle doğrulanacak.'},
+  {id:'poka',cost:20,icon:'🛡',title:'Döküm Kalıp/Sıcaklık Poka-Yoke',desc:'İlk 5 hata toplamın %60,6\'sı. Kalıp ve sıcaklık kontrolüyle kusur kaynağında yakalanır.'},
+  {id:'operator',cost:30,icon:'👷',title:'Taşlamaya Ek Operatör',desc:'Taşlama C/T 7,35 dk; taktın altında. Buraya kişi eklemek hattın hızını değiştirmez.'},
+  {id:'fan',cost:40,icon:'🌀',title:'Fan Tüneli ile Soğumayı Kısaltma',desc:'24 saat soğuma kalite için sabit tutuluyor. Süre kısaltma teslim süresinin ana kalemini değiştirmez.'},
+  {id:'forklift',cost:15,icon:'🚜',title:'Yeni Forklift / Taşıma Aracı',desc:'Raflar ve taşıma düzeni zaten var. Ara stok ve bekleme bundan etkilenmez.'}
+];
+function kzSetup(){
+  var list=$('kzList'); list.innerHTML='';
+  S.picks=[]; S.spent=0;
+  $('kzLeft').textContent=S.budget;
+  $('kzPick').textContent='0 kart seçildi';
+  $('kzBtn').disabled=true;
+  $('kzTitle').textContent='Bütçen '+S.budget+' puan. 2-3 kart seç.';
+  $('kzSub').textContent=S.diagOk?'İyileştirme darboğaza yapılır. Doğru teşhis: freze.':'Teşhis yanlıştı, bütçen küçüldü. Yine de en etkili kartları seçmeye çalış.';
+  KZ.forEach(function(k){
+    var w=document.createElement('div'); w.className='kzwrap';
+    var b=document.createElement('button'); b.type='button'; b.className='kz'; b.id='kz_'+k.id;
+    b.innerHTML='<span class="kick2">'+k.icon+'</span><span><h4>'+k.title+'</h4><p>'+k.desc+'</p></span>';
+    var c=document.createElement('span'); c.className='costbadge'; c.textContent=k.cost+' p';
+    b.appendChild(c);
+    b.onclick=function(){kzToggle(k,b,c);};
+    w.appendChild(b); list.appendChild(w);
+  });
+  show('scr-kaizen');
+}
+function kzToggle(k,btn,badge){
+  var on=S.picks.indexOf(k.id)>=0;
+  if(on){
+    S.picks.splice(S.picks.indexOf(k.id),1); S.spent-=k.cost;
+    btn.classList.remove('sel'); badge.textContent=k.cost+' p';
+  }else{
+    if(S.picks.length>=3){toast('En fazla 3 kart seçebilirsin.');return;}
+    if(S.spent+k.cost>S.budget){toast('Bütçe yetmiyor: '+S.budget+' puanın var.');return;}
+    S.picks.push(k.id); S.spent+=k.cost;
+    btn.classList.add('sel'); badge.textContent='✓ '+k.cost+' p';
+  }
+  $('kzLeft').textContent=S.budget-S.spent;
+  $('kzPick').textContent=S.picks.length+' kart seçildi';
+  document.querySelectorAll('.kz').forEach(function(el){
+    var id=el.id.replace('kz_','');
+    var kk=KZ.filter(function(x){return x.id===id;})[0];
+    var isOn=S.picks.indexOf(id)>=0;
+    el.classList.toggle('off',!isOn&&S.spent+kk.cost>S.budget);
+  });
+  $('kzBtn').disabled=S.picks.length<2;
+}
+function applyKaizen(){
+  FX={baskul:false,smed:false,poka:false,operator:false,fan:false,forklift:false};
+  S.picks.forEach(function(id){FX[id]=true;});
+}
+/* ================= A3 ================= */
+var A3Q=[
+  {q:'1. Problem tanımı',hint:'A3 formunun ilk kutusu',opts:[
+    'Taşlama sonrası elle sayım nedeniyle fiziki stok ile ETA kayıtları uyuşmuyor',
+    'Freze tezgâhı eski olduğu için sık arıza yapıyor',
+    'Müşteri siparişleri mevsimsel dalgalanıyor',
+    'Montaj hattında operatör sayısı yetersiz'
+  ],a:0},
+  {q:'2. Kök neden',hint:'5 Neden zincirinin sonu',opts:[
+    'Döküm kumunun nem oranı ölçülmüyor',
+    'Tablet yatırımı reddedildikten sonra düşük maliyetli standart ölçüm/etiketleme akışı kurulmamış',
+    'ETA ERP yazılımı güncel değil',
+    'Forklift sayısı az'
+  ],a:1},
+  {q:'3. Karşı önlem',hint:'Düşük maliyetli yalın çözüm',opts:[
+    'Her istasyona akıllı tablet ve takip yazılımı kurmak',
+    'Dijital sayıcı baskül + standart kasa etiketi + görsel iş talimatı',
+    'Taşlama operatörü sayısını ikiye çıkarmak',
+    'Soğuma süresini 24 saatten 12 saate düşürmek'
+  ],a:1}
+];
+function a3Setup(){
+  S.a3Idx=0; S.a3Score=0;
+  var body=$('a3Body'); body.innerHTML='';
+  A3Q.forEach(function(q,qi){
+    var d=document.createElement('div'); d.className='a3q';
+    d.innerHTML='<h4>'+q.q+'</h4><p class="hint">'+q.hint+'</p>';
+    q.opts.forEach(function(o,oi){
+      var b=document.createElement('button'); b.type='button'; b.className='a3opt';
+      b.textContent=o;
+      b.onclick=function(){a3Pick(qi,oi,b,d);};
+      d.appendChild(b);
+    });
+    body.appendChild(d);
+  });
+  $('a3Btn').disabled=true;
+  show('scr-a3');
+}
+function a3Pick(qi,oi,btn,wrap){
+  if(wrap.dataset.done)return;
+  wrap.dataset.done='1';
+  var q=A3Q[qi];
+  if(oi===q.a){btn.classList.add('ok');S.a3Score++;}
+  else{
+    btn.classList.add('no');
+    var opts=wrap.querySelectorAll('.a3opt');
+    opts[q.a].classList.add('ok');
+  }
+  S.a3Idx++;
+  if(S.a3Idx>=A3Q.length){
+    $('a3Btn').disabled=false;
+    if(S.a3Score===3)toast('A3 kapandı: 3 / 3');
+  }
+}
+/* ================= RAPOR ================= */
+function fillReport(){
+  function dogruTxt(r){if(!r||!r.partsTotal)return '-';var pct=Math.round(r.dogru/r.partsTotal*100);return r.dogru+' / '+r.partsTotal+' (%'+pct+')';}
+  $('rDogru1').textContent=dogruTxt(R1); $('rDogru2').textContent=dogruTxt(R2);
+  $('rEta1').textContent=R1.etaH+' hata'; $('rEta2').textContent=R2.etaH+' hata';
+  $('rLeak1').textContent=R1.kacake; $('rLeak2').textContent=R2.kacake;
+  $('rFreze1').textContent=R1.freze+' / 6'; $('rFreze2').textContent=R2.freze+' / 6';
+  $('rDiag1').textContent=S.diagOk?'Doğru (freze)':'Yanlış';
+  $('rDiag2').textContent='-';
+  $('rBud1').textContent=S.spent+' / '+S.budget+' p';
+  $('rBud2').textContent='-';
+  function sureTxt(r){if(r.sure3==null)return '-';return r.freze>=6?(r.sure3+' sn'):'Bitiremedi ('+r.freze+'/6)';}
+  $('rFrezeSure1').textContent=sureTxt(R1); $('rFrezeSure2').textContent=sureTxt(R2);
+  function tot(r){var s=0;['sure1','sure2','sure3'].forEach(function(k){if(r[k]!=null)s+=r[k];});return Math.round(s*10)/10+' sn';}
+  $('rTotal1').textContent=tot(R1); $('rTotal2').textContent=tot(R2);
+  var t1=0,t2=0;['sure1','sure2','sure3'].forEach(function(k){if(R1[k]!=null)t1+=R1[k];if(R2[k]!=null)t2+=R2[k];});
+  t1=Math.round(t1*10)/10; t2=Math.round(t2*10)/10;
+  var diff=Math.round((t1-t2)*10)/10, el=$('timeDiffSummary');
+  if(el){
+    if(diff>0){var pct=t1>0?Math.round(diff/t1*100):0;el.innerHTML='⏱ <b>Süre farkı:</b> Tur 1 toplam görev süresi <b>'+t1+' sn</b> → Tur 2 <b>'+t2+' sn</b><br><b>'+diff+' saniye daha hızlı (%'+pct+')</b> — aynı işleri düzenle yapmak süreyi kısalttı.';}
+    else if(diff<0){el.innerHTML='⏱ <b>Süre farkı:</b> Tur 1 <b>'+t1+' sn</b> → Tur 2 <b>'+t2+' sn</b><br>Tur 2 daha yavaş oldu ('+Math.abs(diff)+' sn). Seçtiğin kaizenler darboğazı çözmediği için hat seni yine zorladı.';}
+    else{el.innerHTML='⏱ <b>Süre farkı:</b> Tur 1 <b>'+t1+' sn</b> → Tur 2 <b>'+t2+' sn</b> — süreler eşit. Bir daha dene, hızlanmak senin elinde!'}
+  }
+  var good=S.picks.filter(function(id){return id==='baskul'||id==='smed'||id==='poka';}).length;
+  $('bridgeBox').innerHTML='<b>Senin Tur 1 ölçümün:</b> '+R1.dogru+'/'+R1.partsTotal+' doğru karar, '+R1.kacake+' kaçak iade, '+R1.etaH+' ETA sayım hatası, frezede '+R1.freze+'/6 gövde.<br><b>Rapordaki karşılığı:</b> 1.734 kayıtta ilk 5 hata %60,6; elle sayım ETA stoğunu bozuyor (A3); freze C/T 14,70 dk > takt 11,35 dk olduğu için önünde kuyruk birikiyor ve 23,77 dk katma değersiz süre oluşuyor.<br><b>Kaizen seçimin:</b> '+good+' / 3 kart darboğazı hedefliyor ('+S.spent+' / '+S.budget+' puan).';
+  $('a3Stamp').textContent=S.a3Score===3?'✓ A3 kapandı — 3 / 3 doğru':'A3: '+S.a3Score+' / 3 doğru';
+  $('a3Stamp').style.borderColor=S.a3Score===3?'#15803D':'#D97706';
+  $('a3Stamp').style.color=S.a3Score===3?'#15803D':'#B45309';
+}
+/* ================= AKIŞ ================= */
+function briefingFor(round,stage){
+  S.round=round;
+  var fut=round===2;
+  document.body.classList.toggle('future',fut);
+  var data={
+    1: fut?{kick:'GÖREV 1 / 3 • GELECEK DURUM',title:'Kusurlu Döküm Ayıklama',sure:'⏱ Süre sınırı: '+(FX.poka?26:30)+' sn • Süren ölçülecek',items:['Karşına <b>8-10 parça</b> gelecek, tek tek incele.','Kırmızı etiketli kusurlu parçayı <b>ıskartaya ayır</b>, yeşil etiketliyi <b>hatta gönder</b>.',(FX.poka?'Poka-Yoke devrede: kusur nadir geliyor, karar süren rahat.':'Poka-Yoke seçilmedi: kusurlu partiler gelmeye devam ediyor, süre kısa.')]}
+          :{kick:'GÖREV 1 / 3 • MEVCUT DURUM',title:'Kusurlu Döküm Ayıklama',sure:'⏱ Süre sınırı: 34 sn • Süren ölçülecek',items:['Karşına <b>12 parça</b> gelecek (hatalı parti gelirse 14), tek tek incele.','Kırmızı etiketli kusurlu parçayı <b>ıskartaya ayır</b>, yeşil etiketliyi <b>hatta gönder</b>.','<b>Parça başına süren kısa:</b> beklerken parça hatta karışır!','(Pareto: hataların %84,1\'i dökümde; ilk 5 hata toplamın %60,6\'sı)']},
+    2: fut?{kick:'GÖREV 2 / 3 • GELECEK DURUM',title:FX.baskul?'Barkodlu Kasa → ETA ERP':'Kasa Sayımı (Baskül Yok)',sure:'⏱ Süre sınırı: '+(FX.baskul?20:28)+' sn • Süren ölçülecek',items:FX.baskul?['<b>4 kasa</b> gelecek; barkod okunacak.','Elle saymak yok: barkod hazır olunca <b>Barkodu Okut</b> butonuna bas.','Adet otomatik ETA\'ya işlenir; sayım hatası beklenmez.']:['<b>4 kasa</b> gelecek; baskül seçilmediği için elle sayacaksın.','Her kasada <b>8–16 parça</b> var; kasa başına <b>4–5 sn</b>.','Yanlışta süre işlemeye devam eder; gecikme de ETA sapması.']}
+          :{kick:'GÖREV 2 / 3 • MEVCUT DURUM',title:'Kasa Sayımı → ETA ERP',sure:'⏱ Süre sınırı: 28 sn • Süren ölçülecek',items:['<b>4 kasa</b> gelecek (acil sevkiyat gelirse 5).','Her kasada <b>8–16 parça</b> var; kasa başına sadece <b>4–5 sn</b> var.','Doğru sayıyı seç; yanlış girersen <b>kasayı tekrar denersin ama süre işler</b>.','Gecikirsen kasa sayılmamış sayılır: ETA stoğu ile saha uyuşmaz.']},
+    3: fut?{kick:'GÖREV 3 / 3 • GELECEK DURUM',title:FX.smed?'Freze Kuyruğu (Dengeli)':'Freze Kuyruğu (Darboğaz Sürüyor)',sure:'⏱ Süre sınırı: '+(FX.smed?20:26)+' sn • Süren ölçülecek',items:FX.smed?['Turuncu butona dokunarak tezgâhı ilerlet.','Her <b>2 dokunuş = 1 gövde</b>; hedef <b>6 gövde</b>.','SMED devrede: kuyruk büyümüyor, acil iş baskısı yok.']:['Turuncu butona dokunarak tezgâhı ilerlet.','Her <b>3 dokunuş = 1 gövde</b>; hedef <b>6 gövde</b>.','SMED seçilmedi: kuyruk büyümeye ve acil iş gelmeye devam ediyor.']}
+          :{kick:'GÖREV 3 / 3 • MEVCUT DURUM',title:'Freze Kuyruğunu Erit',sure:'⏱ Süre sınırı: 28 sn • Süren ölçülecek',items:['Turuncu butona dokunarak tezgâhı ilerlet.','Her <b>4 dokunuş = 1 gövde</b>; hedef <b>6 gövdeyi süre dolmadan bitirmek</b>.','<b>Dikkat:</b> Arada acil iş emri gelebilir ve kuyruk birden büyüyebilir!']}
+  }[stage];
+  $('brKick').textContent=data.kick;
+  $('brTitle').textContent=data.title;
+  $('brSure').textContent=data.sure;
+  $('brList').innerHTML=data.items.map(function(x){return '<li>'+x+'</li>';}).join('');
+  S.briefFn=function(){ if(stage===1)startStage1(); else if(stage===2)startStage2(); else startStage3(); };
+  show('scr-brief');
+}
+/* ================= QR ================= */
+var qrMade=false;
+function openQR(){
+  $('qrOverlay').classList.add('show');
+  var url=location.href; $('qrUrl').textContent=url;
+  if(!qrMade){qrMade=true;try{
+    if(typeof QRCode!=='undefined'){new QRCode($('qrcode'),{text:url,width:220,height:220,colorDark:'#1E3A5F',colorLight:'#FFFFFF',correctLevel:QRCode.CorrectLevel.M});}
+    else{$('qrcode').innerHTML='<div style="font-size:13px;color:#B91C1C;padding:16px">QR üretilemedi.<br>Bağlantıyı telefona gönderin:<br><b>'+url+'</b></div>';}
+  }catch(e){$('qrcode').innerHTML='<div style="font-size:13px;color:#B91C1C;padding:16px">QR üretilemedi.<br>Bağlantı:<br><b>'+url+'</b></div>';}}
+}
+function closeQR(){$('qrOverlay').classList.remove('show');}
+/* ================= BAŞLAT ================= */
+document.addEventListener('DOMContentLoaded',function(){
+  var pad=$('numPad');
+  for(var v=6;v<=18;v++){(function(val){var b=document.createElement('button');b.type='button';b.textContent=val;b.onclick=function(){guessEta(val,b);};pad.appendChild(b);})(v);}
+  $('btnStart').addEventListener('click',function(){
+    var n=$('playerName').value.trim(); window._playerName=n||'Vardiya Mühendisi';
+    R1=fresh(); R2=fresh(); S.diagOk=null; S.budget=100; S.spent=0; S.picks=[]; S.a3Score=0;
+    S.ev1=false; S.ev2=false;
+    document.body.classList.remove('future');
+    lineSetup(false);
+    S.lineNext=function(){briefingFor(1,1);};
+    $('lineBtn').onclick=runLine;
+  });
+  $('btnBriefStart').addEventListener('click',function(){if(S.briefFn)S.briefFn();});
+  $('btnScrap').addEventListener('click',function(){decide(true);});
+  $('btnLine').addEventListener('click',function(){decide(false);});
+  $('btnScan').addEventListener('click',scanCrate);
+  $('btnFreze').addEventListener('click',tapFreze);
+  $('btnTrans').addEventListener('click',function(){if(S.nextFn)S.nextFn();});
+  $('diagBtn').addEventListener('click',kzSetup);
+  $('kzBtn').addEventListener('click',function(){
+    if(S.picks.length<2)return;
+    applyKaizen();
+    lineSetup(true);
+    S.lineNext=function(){briefingFor(2,1);};
+    $('lineBtn').onclick=runLine;
+  });
+  $('a3Btn').addEventListener('click',function(){document.body.classList.remove('future');fillReport();show('scr-report');setTimeout(function(){speakTaha('Gördüğün gibi sorun insanlarda değil; sayım düzeninde, darboğazda ve kontroldeydi. Doğru yere yatırım yapınca akış düzeldi.');},400);});
+  $('btnAgain').addEventListener('click',function(){
+    clearInterval(S.stageId); clearInterval(S.wipId); clearInterval(S.surgeId);
+    clearTimeout(S.partTO); clearTimeout(S.crateTO);
+    S.stageDone=true; $('gtimerBox').style.display='none';
+    FX={baskul:false,smed:false,poka:false,operator:false,fan:false,forklift:false};
+    S.picks=[]; S.spent=0; S.diagOk=null; S.budget=100; S.a3Score=0; S.ev1=false; S.ev2=false;
+    R1=fresh(); R2=fresh();
+    document.body.classList.remove('future');
+    show('scr-intro');
+  });
+  var snd=$('btnSound');
+  if(snd){
+    if(!('speechSynthesis' in window)){snd.style.display='none';}
+    snd.addEventListener('click',function(){
+      VOICE_ON=!VOICE_ON; snd.textContent=VOICE_ON?'🔊':'🔇';
+      if(VOICE_ON){_lastSpeak={t:'',at:0};speakTaha('Ses açık. Hazırsan başlayalım.');}else{stopSpeak();}
+    });
+  }
+  ['btnQR1','btnQR2','btnQR3'].forEach(function(id){var el=$(id);if(el)el.addEventListener('click',openQR);});
+  $('btnQRClose').addEventListener('click',closeQR);
+  $('qrOverlay').addEventListener('click',function(e){if(e.target===this)closeQR();});
+});
+</script>
+</body>
+</html>
